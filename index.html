@@ -202,6 +202,16 @@
 </section>
 
 <style>
+.proj.typographic .card { max-width:520px; width:min(520px,46vw); overflow:hidden; padding:0; }
+.proj.typographic .type-art { min-height:310px; padding:28px 27px 22px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; background:radial-gradient(circle at 85% 12%,rgba(249,168,212,.22),transparent 38%),linear-gradient(135deg,#111522,#211728 70%,#10121c); border-bottom:1px solid rgba(249,168,212,.25); }
+.proj.typographic .type-art:after { content:""; position:absolute; width:220px; height:220px; right:-80px; bottom:-110px; border:1px solid rgba(249,168,212,.38); border-radius:50%; box-shadow:0 0 35px rgba(249,168,212,.12),inset 0 0 35px rgba(249,168,212,.08); }
+.type-art-kicker,.type-art-foot { color:var(--rose); font:10px "JetBrains Mono",monospace; letter-spacing:.16em; text-transform:uppercase; }
+.type-art-title { position:relative; z-index:1; max-width:460px; margin:24px 0; color:var(--cream); font:clamp(34px,4vw,55px)/.98 "Instrument Serif",serif; letter-spacing:-.025em; }
+.type-art-rule { width:68px; height:2px; background:var(--rose); box-shadow:0 0 15px var(--rose); }
+.type-art-foot { display:flex; justify-content:space-between; gap:12px; margin-top:22px; color:var(--mute); }
+.type-art-foot span { color:var(--rose); text-align:right; }
+.proj.typographic .body { padding:22px 24px 24px; }
+@media(max-width:900px){ .proj.typographic .card { width:100%; max-width:520px; } }
 .more { align-items:flex-start; padding-top:130px; padding-bottom:90px; }
 .more .card { max-width:1240px; width:100%; }
 .extra-intro { max-width:760px; margin-bottom:22px; }
@@ -332,11 +342,23 @@
   };
   const showcaseProjects = more.filter(p => !tableMarks.has(p.mark));
   const tableProjects = more.filter(p => tableMarks.has(p.mark));
+  const makeTitleScreen = (p, index) => {
+    const escape = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const words = p.title.split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(word => { if ((line + ' ' + word).trim().length > 19) { lines.push(line); line = word; } else line = (line + ' ' + word).trim(); });
+    if (line) lines.push(line);
+    const titleLines = lines.slice(0,3).map((s,i)=>`<text x="86" y="${260+i*90}" fill="#f7f1ec" font-family="Arial,sans-serif" font-size="68" font-weight="700">${escape(s)}</text>`).join('');
+    const tags = p.tech.slice(0,4).map((s,i)=>`<g transform="translate(${88+i*220},510)"><rect width="195" height="42" rx="8" fill="#171522" stroke="#67516c"/><text x="14" y="27" fill="#e9b5d7" font-family="Arial,sans-serif" font-size="17">${escape(s)}</text></g>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111522"/><stop offset="1" stop-color="#24172b"/></linearGradient><radialGradient id="glow"><stop stop-color="#f9a8d4" stop-opacity=".22"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="#070810"/><rect x="28" y="28" width="1544" height="844" rx="30" fill="url(#g)" stroke="#765b78" stroke-width="2"/><circle cx="1320" cy="170" r="430" fill="url(#glow)"/><text x="88" y="115" fill="#f0a8d5" font-family="Arial,sans-serif" font-size="24" letter-spacing="9">PROJECT ${String(index+5).padStart(2,'0')}  /  DATA INTELLIGENCE</text><path d="M88 160H1510" stroke="#745875" stroke-width="2"/>${titleLines}<text x="90" y="440" fill="#b9b3c5" font-family="Arial,sans-serif" font-size="27" letter-spacing="3">${escape(p.mark)}  ·  ${escape(p.tech.slice(0,3).join(' / '))}</text><path d="M90 475H1510" stroke="#745875" stroke-width="1" opacity=".7"/>${tags}<text x="90" y="790" fill="#8f899e" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">ALFIYA ANSARI  /  MACHINE LEARNING &amp; ANALYTICS</text><text x="1460" y="790" fill="#f0a8d5" font-family="Arial,sans-serif" font-size="22" text-anchor="end">0${index+5}</text></svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  };
   const extraSections = showcaseProjects.map((p,i) => {
-    const img = imageBase + projectImages[p.mark];
-    const project = {id:'project-'+(i+5),title:p.title,tag:p.description,text:p.description,img,stack:p.tech,url:base+p.path};
+    const screen = makeTitleScreen(p,i);
+    const project = {id:'project-'+(i+5),title:p.title,tag:p.description,text:p.description,img:screen,stack:p.tech,url:base+p.path};
     window.PROJECTS.push(project);
-    return `<section id="work-${i+5}" class="proj ${(i+4)%2?'':'r'}" data-shot="${8+i}"><div class="card"><img src="${img}" alt="${p.title} project screenshot" loading="lazy"/><div class="body"><div class="n">${String(i+7).padStart(2,'0')} — PROJECT ${i+5} / 10</div><h3>${p.title}</h3><div class="tag">${p.description}</div><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="btn solid" href="${base+p.path}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${base+p.path}" target="_blank" rel="noopener">Case study ↗</a></div></div></div></section>`;
+    return `<section id="work-${i+5}" class="proj typographic ${(i+4)%2?'':'r'}" data-shot="${8+i}"><div class="card"><div class="type-art"><div class="type-art-kicker">${String(i+5).padStart(2,'0')} / SELECTED WORK</div><div class="type-art-title">${p.title}</div><div class="type-art-rule"></div><div class="type-art-foot">${p.mark} <span>DATA · MODELS · INSIGHTS</span></div></div><div class="body"><div class="n">${String(i+7).padStart(2,'0')} — PROJECT ${i+5} / 10</div><h3>${p.title}</h3><div class="tag">${p.description}</div><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="btn solid" href="${base+p.path}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${base+p.path}" target="_blank" rel="noopener">Case study ↗</a></div></div></div></section>`;
   }).join('');
   document.getElementById('skills').insertAdjacentHTML('afterend',extraSections);
   document.getElementById('extraGrid').innerHTML = `
