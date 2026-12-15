@@ -167,7 +167,7 @@
 </section>
 
 <style>
-  .proj .card { max-width:430px; padding:0; overflow:hidden; }
+  .proj .card { max-width:520px; width:min(520px,46vw); padding:0; overflow:hidden; }\n  .proj { min-height:100vh; }\n  @media(max-width:900px){ .proj .card { width:100%; max-width:520px; } }
   .proj img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   .proj .body { padding:22px 26px 26px; }
   .proj .n { font:11px "JetBrains Mono", monospace; color:var(--mute); letter-spacing:.14em; }
@@ -318,7 +318,17 @@
 
   const base = 'https://github.com/alfiya-ansari-42/Data-Science-Portfolio/tree/main/';
   const more = [{"title":"Real-Estate Fair Value & Overpricing Predictor","description":"Predicts fair property values across German listings using machine-learning models and uncertainty estimates.","tech":["Python","XGBoost","LightGBM","Flask"],"path":"Real-Estate%20Fair%20Value%20%26%20Overpricing%20Predictor","mark":"RE"},{"title":"Hospital Admission Analytics & Predictive Modeling Platform","description":"Analyses hospital admissions and predicts key outcomes such as length of stay and care requirements.","tech":["Python","Pandas","scikit-learn","Streamlit"],"path":"Hospital%20Admission%20Analytics%20%26%20Predictive%20Modeling%20Platform","mark":"HA"},{"title":"PySpark Fraud Detection with Gradient Boosting","description":"Builds a distributed fraud-detection workflow for large-scale transaction data.","tech":["PySpark","Spark ML","Python"],"path":"PySpark%20Analysis%20for%20Better%20Fraud%20Detection%20with%20Gradient%20Boosting","mark":"FD"},{"title":"Workplace Safety Risk Intelligence Platform","description":"Applies deep learning to workplace safety analysis and accident-risk intelligence.","tech":["Python","Keras","Flask","Deep Learning"],"path":"Workplace%20Safety%20Risk%20Intelligence%20Platform","mark":"WS"},{"title":"StreamChurn AI — OTT Churn Prediction","description":"Uses machine learning to study OTT user behaviour and identify customers at risk of churn.","tech":["Python","Machine Learning","Streamlit"],"path":"StreamChurn%20AI%20%E2%80%94%20Predicting%20OTT%20User%20Churn%20Using%20Machine%20Learning","mark":"SC"},{"title":"German E-Commerce Customer Behaviour Analysis","description":"Explores customer activity, purchasing behaviour and returns in German e-commerce data.","tech":["Python","Pandas","EDA","Visualisation"],"path":"German%20E-Commerce%20Customer%20Behaviour%20Analysis","mark":"EC"},{"title":"Statistical Analysis of International T20 Cricket Batting Performance","description":"Uses descriptive statistics and hypothesis testing to compare international T20 batting performance.","tech":["R","Statistics","Hypothesis Testing"],"path":"Statistical%20Analysis%20of%20International%20T20%20Cricket%20Batting%20Performance","mark":"T20"},{"title":"NoSQL Music Data Storage & Analytics with MongoDB","description":"A MongoDB-based framework for storing, querying and analysing music data.","tech":["MongoDB","NoSQL","Data Analytics"],"path":"A%20NoSQL-Based%20Framework%20for%20Music%20Data%20Storage%20and%20Analytics%20Using%20MongoDB","mark":"SP"},{"title":"Netflix Content Analysis using MySQL","description":"Analyses the Netflix catalogue using relational queries and structured SQL techniques.","tech":["MySQL","SQL","Data Analysis"],"path":"Netflix%20Content%20Analysis%20using%20MySQL","mark":"NF"},{"title":"Bayut Property Sales Intelligence","description":"Uses data analysis and Tableau to explore property sales trends and market patterns.","tech":["SQL","Python","Tableau"],"path":"Tableau%20-%20Bayut%20Property%20Sales%20Intelligence","mark":"BI"},{"title":"Fraud Transaction Analysis with MongoDB & Python ETL","description":"Combines MongoDB aggregation and Python ETL to examine transaction patterns and potential fraud risks.","tech":["MongoDB","Python ETL","NoSQL"],"path":"Fraud%20Transaction%20Analysis%20using%20MongoDB%20%28NoSQL%29%20%26%20Python%20ETL","mark":"FT"},{"title":"Retail Business Sales Analysis using SQL & Tableau","description":"Uses SQL and Tableau to uncover sales, customer and product-performance insights.","tech":["SQL","Tableau","Business Intelligence"],"path":"Retail%20Business%20Sales%20Analysis%20Using%20SQL%20and%20Tableau","mark":"RS"},{"title":"IBM HR Analytics on Tableau","description":"Explores employee attrition, workforce demographics and compensation patterns through Tableau.","tech":["Tableau","HR Analytics","Visualisation"],"path":"Tableau-HR%20Analytics%20on%20IBM%20Data","mark":"HR"},{"title":"World’s Finest Restaurants — Tableau Analysis","description":"Visualises restaurant pricing, ratings, cuisines and geographic patterns in a global dataset.","tech":["Tableau","Data Visualisation","EDA"],"path":"Tableau-World%27s%20Finest%20Restaurants","mark":"WR"}];
-  document.getElementById('extraGrid').innerHTML = more.map((p, i) => `<article class="extra-project"><div class="visual"><b>${p.mark}</b><span>PROJECT ${String(i+5).padStart(2,'0')}</span></div><h3>${p.title}</h3><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><a href="${base}${p.path}" target="_blank" rel="noopener">Explore project ↗</a></article>`).join('');
+  const makePreview = (mark,title) => {
+    const safe = title.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#101b2b"/><stop offset="1" stop-color="#24182f"/></linearGradient><linearGradient id="a"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#f9a8d4"/></linearGradient></defs><rect width="1200" height="675" fill="#080b13"/><rect x="30" y="30" width="1140" height="615" rx="26" fill="url(#b)" stroke="#596174"/><text x="75" y="95" fill="#f9a8d4" font-family="Arial" font-size="22" letter-spacing="5">DATA INTELLIGENCE / '+mark+'</text><text x="75" y="158" fill="#f3ede6" font-family="Arial" font-size="40" font-weight="700">'+safe+'</text><rect x="75" y="195" width="490" height="360" rx="18" fill="#0b101c" stroke="#64748b"/><path d="M110 490H530M110 410H530M110 330H530M110 250H530" stroke="#64748b" opacity=".3"/>'+[35,65,48,92,58,115,78].map((h,i)=>'<rect x="'+(125+i*53)+'" y="'+(500-h)+'" width="27" height="'+h+'" rx="5" fill="url(#a)" opacity=".8"/>').join('')+'<rect x="610" y="195" width="490" height="165" rx="18" fill="#0b101c" stroke="#64748b"/><circle cx="710" cy="278" r="48" fill="none" stroke="#67e8f9" stroke-width="18"/><circle cx="710" cy="278" r="48" fill="none" stroke="#f9a8d4" stroke-width="18" stroke-dasharray="105 200" transform="rotate(-90 710 278)"/><text x="790" y="270" fill="#f3ede6" font-family="Arial" font-size="27">Model insights</text><text x="790" y="310" fill="#9aa3b5" font-family="Arial" font-size="18">Patterns · performance · outcomes</text><rect x="610" y="390" width="490" height="165" rx="18" fill="#0b101c" stroke="#64748b"/><path d="M650 505 C710 425 760 490 825 440 S945 465 1060 420" fill="none" stroke="url(#a)" stroke-width="7" stroke-linecap="round"/></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  };
+  more.forEach((p,i)=>{
+    const img=p.img||makePreview(p.mark,p.title);
+    const project={id:'project-'+(i+5),title:p.title,tag:p.description,text:p.description,img,stack:p.tech,url:base+p.path};
+    window.PROJECTS.push(project);
+    document.getElementById('projects').insertAdjacentHTML('beforeend',`<section id="work-${i+5}" class="proj ${(i+4)%2?'':'r'}" data-shot="${7+i}"><div class="card"><img src="${img}" alt="${p.title} preview" loading="lazy"/><div class="body"><div class="n">${String(i+7).padStart(2,'0')} — PROJECT ${i+5} / 18</div><h3>${p.title}</h3><div class="tag">${p.description}</div><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="btn solid" href="${base+p.path}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${base+p.path}" target="_blank" rel="noopener">Case study ↗</a></div></div></div></section>`);
+  });
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -545,7 +555,7 @@ const rackLight = new THREE.PointLight(0x67e8f9, 18, 10, 2); rackLight.position.
 
 // ---------- project screens ----------
 const SC = V(2, 4.6, 4);
-const screenSpots = [V(21, 4.6, -14), V(27, 4.6, -1), V(26, 4.6, 12), V(15, 4.6, 19)];
+const screenSpots = Array.from({length:(window.PROJECTS||[]).length},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/(window.PROJECTS||[]).length;return V(Math.cos(a)*43,4.6,Math.sin(a)*34);});
 const screens = [];
 (window.PROJECTS || []).forEach((p, i) => {
   const g = new THREE.Group(); g.position.copy(screenSpots[i]); g.lookAt(SC.x, 4.6, SC.z); scene.add(g);
@@ -619,13 +629,13 @@ const shotFor = i => { // head-on to screen i; screen sits on the side away from
   return [sp.clone().add(dir.clone().multiplyScalar(14)).add(V(0, .4, 0)), sp.clone().add(shift)];
 };
 const shots = [
-  [V(-6, 13, 32), V(-17, 4.5, -14)],  // 0 home: the neon name across the roof
-  [V(-8, 22, 40), V(-8, 2, -2)],    // 1 about: high over the whole roof
-  [V(-14, 6, 20), V(-20, 4, 6)],    // 2 lab: at the desk
-  shotFor(0), shotFor(1), shotFor(2), shotFor(3), // 3-6 projects
-  [V(-4, 11, 10), V(-25, 10, -8)],  // 7 skills: AI core
-  [V(46, 34, 46), V(0, 0, 0)],      // 8 additional projects: city overview
-  [V(0, 26, 70), V(0, 6, -10)],     // 9 contact: pull back
+  [V(-6,13,32),V(-17,4.5,-14)],
+  [V(-8,22,40),V(-8,2,-2)],
+  [V(-14,6,20),V(-20,4,6)],
+  ...screenSpots.map((_,i)=>shotFor(i)),
+  [V(-4,11,10),V(-25,10,-8)],
+  [V(46,34,46),V(0,0,0)],
+  [V(0,26,70),V(0,6,-10)]
 ];
 const posC = new THREE.CatmullRomCurve3(shots.map(s => s[0]), false, 'centripetal', .4);
 const tgtC = new THREE.CatmullRomCurve3(shots.map(s => s[1]), false, 'centripetal', .4);
