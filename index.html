@@ -340,8 +340,7 @@
     BI: 'Tableau%20-%20Bayut%20Property%20Sales%20Intelligence/Images/Dashboard.png',
     WR: 'Tableau-World%27s%20Finest%20Restaurants/images/Dashboard-img.png'
   };
-  const showcaseProjects = more.filter(p => !tableMarks.has(p.mark));
-  const tableProjects = more.filter(p => tableMarks.has(p.mark));
+  const showcaseProjects = more;
   const makeTitleScreen = (p, index) => {
     const escape = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const words = p.title.split(' ');
@@ -355,17 +354,14 @@
     return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
   };
   const extraSections = showcaseProjects.map((p,i) => {
+    const projectNumber = i + 5;
     const screen = makeTitleScreen(p,i);
-    const project = {id:'project-'+(i+5),title:p.title,tag:p.description,text:p.description,img:screen,stack:p.tech,url:base+p.path};
+    const project = {id:'project-'+projectNumber,title:p.title,tag:p.description,text:p.description,img:screen,stack:p.tech,url:base+p.path};
     window.PROJECTS.push(project);
-    return `<section id="work-${i+5}" class="proj typographic ${(i+4)%2?'':'r'}" data-shot="${8+i}"><div class="card"><div class="type-art"><div class="type-art-kicker">${String(i+5).padStart(2,'0')} / SELECTED WORK</div><div class="type-art-title">${p.title}</div><div class="type-art-rule"></div><div class="type-art-foot">${p.mark} <span>DATA · MODELS · INSIGHTS</span></div></div><div class="body"><div class="n">${String(i+7).padStart(2,'0')} — PROJECT ${i+5} / 10</div><h3>${p.title}</h3><div class="tag">${p.description}</div><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="btn solid" href="${base+p.path}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${base+p.path}" target="_blank" rel="noopener">Case study ↗</a></div></div></div></section>`;
+    return `<section id="work-${projectNumber}" class="proj typographic ${(i+4)%2?'':'r'}" data-shot="${8+i}"><div class="card"><div class="type-art"><div class="type-art-kicker">${String(projectNumber).padStart(2,'0')} / SELECTED WORK</div><div class="type-art-title">${p.title}</div><div class="type-art-rule"></div><div class="type-art-foot">${p.mark} <span>DATA · MODELS · INSIGHTS</span></div></div><div class="body"><div class="n">${String(i+7).padStart(2,'0')} — PROJECT ${projectNumber} / 18</div><h3>${p.title}</h3><div class="tag">${p.description}</div><p>${p.description}</p><div class="stack">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div><div class="acts"><a class="btn solid" href="${base+p.path}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${base+p.path}" target="_blank" rel="noopener">Case study ↗</a></div></div></div></section>`;
   }).join('');
   document.getElementById('skills').insertAdjacentHTML('afterend',extraSections);
-  document.getElementById('extraGrid').innerHTML = `
-    <div class="project-table-wrap"><table class="project-table">
-      <thead><tr><th>Project</th><th>Focus</th><th>Technologies</th><th>Repository</th></tr></thead>
-      <tbody>${tableProjects.map((p,i)=>`<tr><td><span class="table-index">${String(i+1).padStart(2,'0')}</span><strong>${p.title}</strong></td><td>${p.description}</td><td><div class="table-tags">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div></td><td><a class="table-link" href="${base+p.path}" target="_blank" rel="noopener">View project ↗</a></td></tr>`).join('')}</tbody>
-    </table></div>`;
+  document.getElementById('more')?.remove();
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
@@ -674,8 +670,7 @@ const shots = [
   [V(-14,6,20),V(-20,4,6)],    // lab
   ...screenSpots.slice(0,4).map((_,i)=>shotFor(i)), // four featured projects
   [V(-4,11,10),V(-25,10,-8)],  // skills
-  ...screenSpots.slice(4).map((_,i)=>shotFor(i+4)), // six additional screenshot projects
-  [V(46,34,46),V(0,0,0)],      // eight-project table
+  ...screenSpots.slice(4).map((_,i)=>shotFor(i+4)), // all fourteen additional project billboards
   [V(0,26,70),V(0,6,-10)]     // contact
 ];
 const posC = new THREE.CatmullRomCurve3(shots.map(s => s[0]), false, 'centripetal', .4);
