@@ -1,667 +1,827 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Alfiya Ansari | Data Science Student</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alfiya Ansari · Data Scientist & AI Engineer</title>
+<meta name="claude:search" content="A 3D personal portfolio website for a data scientist and AI engineer, set on a night rooftop data lab. Visitors scroll to walk the roof past neon 3D name letters, glowing project screens, a desk, a server rack and a neural-network AI core, with tour, sound, dusk and free-look studio modes. Similar to a creative developer WebGL portfolio built with Three.js." />
+<meta name="description" content="Alfiya Ansari — Data Scientist & AI Engineer in Koblenz, Germany. Walk a 3D night rooftop data lab of ML, LLM, RAG and analytics projects." />
+<meta property="og:title" content="Alfiya Ansari · Data Scientist & AI Engineer" />
+<meta property="og:description" content="Walk a 3D night rooftop data lab of my work in ML, LLMs, RAG and analytics." />
+<meta property="og:image" content="https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/veriskill.jpg" />
+<meta name="theme-color" content="#05060a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#05060a; --ink:#f3ede6; --mute:#9aa3b5; --line:rgba(243,237,230,.12); --glass:rgba(9,11,18,.72);
+          --rose:#f9a8d4; --lilac:#c4b5fd; --cream:#f3e9dc; --cyan:#67e8f9; }
+  * { box-sizing:border-box; margin:0; padding:0; min-width:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.6 Inter, system-ui, sans-serif; overflow-x:clip; }
+  a { color:inherit; }
+  #gl { position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:0; }
+  .serif { font-family:"Instrument Serif", Georgia, serif; font-weight:400; }
+  .mono { font-family:"JetBrains Mono", monospace; }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
+</style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-  <h1 class="logo"></h1>
-  <nav>
-    <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Tech Stack</a>
-    <a href="#projects">Projects</a>
-    <a href="#certificates">Certificates</a>
-  </nav>
-</header>
+<style>
+  #loader { position:fixed; inset:0; z-index:60; background:var(--bg); display:grid; place-items:center; transition:opacity .9s, visibility .9s; }
+  #loader.done { opacity:0; visibility:hidden; }
+  #loader div { text-align:center; }
+  #loader b { display:block; font:400 64px/1 "Instrument Serif", serif; }
+  #loader span { font:12px "JetBrains Mono", monospace; color:var(--mute); letter-spacing:.14em; }
+  #loader i { display:block; width:200px; height:1px; background:var(--line); margin:18px auto; position:relative; overflow:hidden; }
+  #loader i::after { content:""; position:absolute; inset:0; width:var(--p,0%); background:var(--rose); transition:width .3s; }
+</style>
+<div id="loader"><div><b id="lp">0%</b><i id="lb"></i><span>ENTERING THE DATA LAB</span></div></div>
 
-<!-- HERO -->
-<section class="hero">
-  <canvas id="bg-canvas"></canvas>
+<canvas id="gl"></canvas>
 
-  <div class="hero-wrapper">
+<style>
+  nav { position:fixed; inset:0 0 auto; z-index:30; display:flex; align-items:center; gap:10px; padding:18px 28px;
+        background:linear-gradient(180deg, rgba(5,6,10,.8), transparent); }
+  .logo { font:400 26px/1 "Instrument Serif", serif; text-decoration:none; margin-right:auto; }
+  .logo em { color:var(--rose); font-style:normal; }
+  .pill { font:11px "JetBrains Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); background:rgba(255,255,255,.04);
+          border:1px solid var(--line); border-radius:999px; padding:7px 13px; cursor:pointer; display:flex; align-items:center; gap:7px; transition:all .2s; }
+  .pill::before { content:""; width:6px; height:6px; border-radius:50%; background:#475569; transition:background .2s; }
+  .pill.on { color:var(--ink); border-color:rgba(249,168,212,.5); }
+  .pill.on::before { background:var(--rose); box-shadow:0 0 8px var(--rose); }
+  .pill:hover { color:var(--ink); }
+  .links { display:flex; gap:18px; margin:0 10px 0 16px; font:11px "JetBrains Mono", monospace; letter-spacing:.12em; }
+  .links a { text-decoration:none; color:var(--mute); } .links a:hover { color:var(--ink); }
+  .cta { font:11px "JetBrains Mono", monospace; letter-spacing:.12em; text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:8px 16px; }
+  .cta:hover { border-color:var(--rose); }
+  @media (max-width:900px){ .links, .pill.hide-m { display:none; } nav { padding:14px 16px; gap:6px; } .cta { display:none; } }
+</style>
+<nav>
+  <a class="logo" href="#home">A<em>A</em>.</a>
+  <button class="pill" id="bTour">Tour</button>
+  <button class="pill hide-m" id="bSound">Sound</button>
+  <button class="pill" id="bDusk">Dusk</button>
+  <button class="pill" id="bStudio">Studio</button>
+  <div class="links"><a href="https://github.com/alfiya-ansari-42" target="_blank" rel="noopener">GITHUB</a><a href="https://www.linkedin.com/in/alfiyaansari42" target="_blank" rel="noopener">LINKEDIN</a></div>
+  <a class="cta" href="#contact">CONTACT</a>
+</nav>
 
-    <div class="hero-image">
-      <img src="assets/profile.jpg" alt="Alfiya Ansari">
-    </div>
+<style>
+  main { position:relative; z-index:5; transition:opacity .6s; }
+  body.studio main, body.studio footer { opacity:0; pointer-events:none; }
+  section { min-height:100vh; display:flex; align-items:center; padding:110px 6vw; }
+  section.r { justify-content:flex-end; }
+  section.c { justify-content:center; }
+  .card { background:var(--glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:20px;
+          padding:30px 32px; max-width:520px; opacity:0; transform:translateY(30px); transition:opacity .8s, transform .8s; }
+  .in .card { opacity:1; transform:none; }
+  .eyebrow { font:11px "JetBrains Mono", monospace; letter-spacing:.16em; color:var(--rose); text-transform:uppercase; margin-bottom:12px; }
+  h2 { font:400 clamp(32px,3.6vw,46px)/1.05 "Instrument Serif", serif; margin-bottom:14px; }
+  h3 { font:400 30px/1.1 "Instrument Serif", serif; }
+  p { color:#c9ccd6; font-size:15px; }
+  p + p { margin-top:10px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; font:500 14px Inter, sans-serif; padding:12px 22px; border-radius:999px; text-decoration:none; cursor:pointer;
+         border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); transition:all .2s; }
+  .btn:hover { border-color:var(--rose); transform:translateY(-2px); }
+  .btn.solid { background:var(--cream); color:#0b0b10; border-color:var(--cream); }
+</style>
+<main>
 
-    <div class="hero-text">
-      <span class="intro">Hello, I'm</span>
-      <h2 class="name">Alfiya Ansari</h2>
-      <h3 class="role">Data Analyst & Machine Learning Enthusiast</h3>
-      <p class="description">
-          Master's student in <strong>Data Science</strong> with experience in
-          <strong>Data Analysis, Business Intelligence, Machine Learning,</strong>
-          and <strong>Predictive Analytics</strong>. Skilled in transforming large
-          datasets into actionable business insights using
-          <strong>Python, SQL, Power BI, Tableau,</strong> and
-          <strong>Machine Learning</strong>. Experienced in analyzing
-          <strong>1M+ records</strong>, developing forecasting models,
-          building stakeholder-focused dashboards, and designing
-          AI-driven solutions including <strong>LLM</strong> and
-          <strong>Explainable AI (XAI)</strong> applications. Passionate about
-          solving real-world business problems through data-driven decision-making.
-        </p>
-
-      <!-- ONLY DOWNLOAD CV -->
-      <div class="hero-buttons">
-        <a href="assets/AlfiyaAnsari_Resume.pdf" class="btn-solid" download>
-          Download CV
-        </a>
-      </div>
-
-      <div class="socials">
-        <a href="https://www.linkedin.com/in/alfiyaansari42/" target="_blank">in</a>
-        <a href="https://github.com/alfiya-ansari-42" target="_blank">gh</a>
-        <a href="https://www.kaggle.com/alfiyaansari/code" target="_blank">kg</a>
-        <a href="mailto:alfiyaansari42x@gmail.com">@</a>
-        <a href="https://www.instagram.com/alfiya_.ansari_.42" target="_blank">ig</a>
-      </div>
-    </div>
-
-  </div>  
-</section>
-
-
-<!-- EXPERIENCE (FROM RESUME) -->
-<!-- EXPERIENCE -->
-<section id="experience" class="section light">
-  <h2>Experience</h2>
-
-
-<!-- Research Assistant -->
-<div class="card">
-  <h3>Research Assistant (AI & Data Science) — University of Koblenz</h3>
-  <span>Koblenz, Germany | Oct 2025 – Present</span>
-
-  <ul>
-
-    <li>
-      Designed and implemented an end-to-end <strong>Machine Learning</strong> workflow for
-      heart disease classification, benchmarking <strong>10 Machine Learning and Deep Learning models</strong>
-      and achieving up to <strong>83% accuracy</strong> with <strong>0.89 ROC-AUC</strong>.
-    </li>
-
-    <li>
-      Engineered <strong>multivariate time-series datasets</strong> using
-      <strong>Python, Pandas, Scikit-learn, and PyTorch</strong>, enabling predictive
-      modeling across <strong>3 research domains</strong>.
-    </li>
-
-    <li>
-      Performed extensive <strong>data preprocessing, feature engineering, normalization,
-      and dataset preparation</strong> to improve model robustness and predictive performance.
-    </li>
-
-    <li>
-      Developed forecasting pipelines using <strong>30–60 day sliding windows</strong>,
-      recursive forecasting, and data augmentation, generating
-      <strong>30-step-ahead predictions</strong>.
-    </li>
-
-    <li>
-      Built predictive models on the <strong>3-dimensional Lorenz System</strong> to
-      evaluate machine learning performance under chaotic and non-linear dynamical conditions.
-    </li>
-
-    <li>
-      Compared multiple ML/DL models using comprehensive evaluation metrics including
-      <strong>Accuracy, Precision, Recall, F1-Score, ROC-AUC, RMSE, MAE,</strong> and
-      <strong>MSE</strong> to identify the best-performing models.
-    </li>
-
-    <li>
-      Produced <strong>7+ analytical visualizations</strong>, performance reports, and
-      technical documentation to communicate research findings and support data-driven decisions.
-    </li>
-
-  </ul>
-</div>
-
-
-
-<!-- Healthcare Data Analyst -->
-<div class="card">
-  <h3>Healthcare Data Analyst — Medryte Healthcare Solutions Pvt. Ltd.</h3>
-  <span>Nagercoil, India | Oct 2023 – Mar 2024 (6-Month Full-Time Professional Training)</span>
-
-  <ul>
-
-    <li>
-      Completed a <strong>full-time 6-month professional training program</strong> focused on
-      <strong>USA Healthcare Data Analysis</strong>, <strong>Revenue Cycle Management (RCM)</strong>,
-      and AI-enabled healthcare analytics.
-    </li>
-
-    <li>
-      Performed <strong>USA Healthcare Data Analysis</strong> and
-      <strong>Revenue Cycle Management (RCM)</strong> reporting using
-      <strong>SQL, Python, and Power BI</strong>, transforming healthcare data into
-      actionable business insights.
-    </li>
-
-    <li>
-      Designed and developed <strong>5–8 interactive Tableau and Power BI dashboards</strong>
-      to monitor healthcare <strong>KPIs</strong>, claim status, revenue cycle performance,
-      and operational trends for data-driven decision-making.
-    </li>
-
-    <li>
-      Extracted, transformed, validated, and integrated healthcare datasets using
-      <strong>SQL</strong> and <strong>Python</strong>, improving
-      <strong>data quality, consistency,</strong> and reporting reliability.
-    </li>
-
-    <li>
-      Benchmarked <strong>5 Machine Learning algorithms</strong>
-      (<strong>Linear Regression, Decision Tree, Random Forest, XGBoost,</strong> and
-      <strong>SVM</strong>), selecting <strong>XGBoost</strong> as the best-performing model
-      with <strong>89% prediction accuracy</strong>.
-    </li>
-
-    <li>
-      Supported the development and testing of
-      <strong>AI-enabled healthcare software</strong> by applying predictive analytics
-      and machine learning techniques to healthcare datasets.
-    </li>
-
-    <li>
-      Collaborated with <strong>cross-functional technical and operations teams</strong>
-      on data validation, software testing, documentation, and continuous healthcare
-      data quality improvement.
-    </li>
-
-  </ul>
-</div>
-
-<!-- Data Science Intern -->
-<div class="card">
-  <h3>Data Science Intern — AB Technologies</h3>
-  <span>Nagercoil, India | Jan 2023 – Mar 2023</span>
-
-  <ul>
-
-    <li>
-      Conducted end-to-end <strong>data analysis</strong> and
-      <strong>demand forecasting</strong> for a <strong>3-branch restaurant chain</strong>,
-      supporting business planning and operational decision-making.
-    </li>
-
-    <li>
-      Processed and analyzed <strong>1M+ transaction records</strong> spanning
-      <strong>7 years (2015–2022)</strong> using
-      <strong>SQL, Python, PySpark,</strong> and <strong>Tableau</strong> to uncover
-      customer purchasing behavior and business trends.
-    </li>
-
-    <li>
-      Performed <strong>data cleaning, preprocessing, transformation,</strong> and
-      exploratory data analysis to prepare large-scale datasets for predictive modeling
-      and business intelligence reporting.
-    </li>
-
-    <li>
-      Evaluated demand patterns across <strong>100+ food items</strong> and
-      <strong>3 customer markets</strong>, identifying branch-specific preferences,
-      profitability drivers, and seasonal demand trends.
-    </li>
-
-    <li>
-      Developed a <strong>TensorFlow-based</strong> demand forecasting model,
-      achieving <strong>85% prediction accuracy</strong> for inventory planning,
-      demand forecasting, and revenue optimization.
-    </li>
-
-    <li>
-      Designed and delivered <strong>10+ Tableau and Power BI dashboards</strong>
-      with analytical reports for KPI monitoring, menu optimization,
-      staffing allocation, and online delivery expansion.
-    </li>
-
-    <li>
-      Presented analytical findings to stakeholders, translating complex datasets
-      into actionable business insights that supported data-driven decision-making.
-    </li>
-
-  </ul>
-</div>
-
-<!-- Volunteer Data Science Tutor -->
-<div class="card">
-  <h3>Volunteer Data Science Tutor — Rohini College of Engineering and Technology (RCET)</h3>
-  <span>Kanyakumari, India | Mar 2022 – Dec 2022</span>
-
-  <ul>
-
-    <li>
-      Delivered structured training in <strong>Data Science, Python, and Statistical Analysis</strong>,
-      bridging theoretical concepts with practical implementation through hands-on exercises,
-      assignments, and project-based learning.
-    </li>
-
-    <li>
-      Delivered <strong>6 hours of weekly instruction</strong> over
-      <strong>10 months</strong> to <strong>50+ undergraduate students</strong>,
-      teaching Python, Data Analysis, Data Science, and Statistics.
-    </li>
-
-    <li>
-      Conducted practical sessions on <strong>data cleaning, preprocessing,
-      exploratory data analysis (EDA), data visualization,</strong> and
-      <strong>predictive modeling</strong> using real-world datasets.
-    </li>
-
-    <li>
-      Designed assignments, coding exercises, and hands-on projects covering
-      <strong>8+ data science topics</strong> and industry-oriented analytical workflows.
-    </li>
-
-    <li>
-      Mentored students in applying <strong>Machine Learning, Deep Learning,
-      regression,</strong> and <strong>classification</strong> techniques to solve
-      real-world analytical problems.
-    </li>
-
-    <li>
-      Guided students in developing analytical thinking, problem-solving,
-      and data-driven decision-making through practical case studies and collaborative projects.
-    </li>
-
-    <li>
-      Assisted students in debugging Python programs, interpreting analytical results,
-      and building confidence in applying data science concepts to real-world scenarios.
-    </li>
-
-  </ul>
-</div>
-
-
-</section>
-</section>
-
-<!-- EDUCATION -->
-<!-- EDUCATION -->
-<section id="education" class="section">
-  <h2 class="edu-title">Education</h2>
-
-  <div class="education-box">
-
-    <!-- Masters -->
-    <div class="edu-item">
-      <h3>MSc Web & Data Science</h3>
-      <p class="edu-org">University of Koblenz</p>
-      <p class="edu-meta">Koblenz, Germany • Oct 2024 – Present</p>
-
-      <div class="edu-highlight">Current Grade: 2.1</div>
-
-      <div class="edu-tags">
-        <span>Machine Learning</span>
-        <span>Data Science</span>
-        <span>Big Data</span>
-      </div>
-    </div>
-
-    <!-- Bachelors -->
-    <div class="edu-item">
-      <h3>Bachelor of Engineering in Computer Science</h3>
-      <p class="edu-org">Anna University</p>
-      <p class="edu-meta">Chennai, India • Aug 2019 – Jul 2023</p>
-      <div class="edu-highlight">CGPA: 9.0 / 10</div>
-      <div class="edu-tags">
-        <span>Data Structures</span>
-        <span>Database Management Systems</span>
-        <span>Statistics</span>
-        <span>Artificial Intelligence</span>
-      </div>
-    </div>
-
+<style>
+  .hero .wrap { max-width:640px; text-shadow:0 2px 24px rgba(5,6,10,.9); }
+  .hero h1 { font:400 clamp(64px,10vw,140px)/.92 "Instrument Serif", serif; letter-spacing:-.01em; }
+  .hero h1 em { font-style:italic; color:var(--rose); }
+  .hero .lead { margin:22px 0 28px; max-width:470px; font-size:17px; color:#cfd2db; }
+  .hero .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .hero .walk { margin-top:44px; font:11px "JetBrains Mono", monospace; letter-spacing:.16em; color:var(--mute); display:flex; align-items:center; gap:12px; }
+  .hero .walk::before { content:""; width:40px; height:1px; background:var(--mute); }
+</style>
+<section id="home" class="hero" data-shot="0">
+  <div class="wrap">
+    <div class="eyebrow">Data Scientist · AI Engineer</div>
+    <h1>Alfiya<br /><em>Ansari</em></h1>
+    <p class="lead">I build data products and AI systems — from messy datasets to ML models, LLM apps and dashboards people actually use.</p>
+    <div class="row"><a class="btn solid" href="#work">Explore my work</a><a class="btn" href="assets/AlfiyaAnsari_Resume.pdf" download>Download CV ↓</a><a class="btn" href="https://github.com/alfiya-ansari-42" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="walk">SCROLL TO WALK THE ROOF</div>
   </div>
 </section>
 
-
-
-<!-- SKILLS -->
-<section id="skills" class="section">
-  <h2 class="skills-title">Technical Skills</h2>
-
-  <div class="skills-box">
-
-    <!-- Data Analytics & BI -->
-    <div class="skill-item">Python</div>
-    <div class="skill-item">SQL</div>
-    <div class="skill-item">Data Analysis</div>
-    <div class="skill-item">Tableau</div>
-    <div class="skill-item">Power BI</div>
-    <div class="skill-item">Excel</div>
-    <div class="skill-item">Business Intelligence</div>
-    <div class="skill-item">KPI Analysis</div>
-    <div class="skill-item">Exploratory Data Analysis (EDA)</div>
-    <div class="skill-item">Pandas</div>
-    <div class="skill-item">NumPy</div>
-    <div class="skill-item">Matplotlib</div>
-    <div class="skill-item">Seaborn</div>
-    <div class="skill-item">Plotly</div>
-    <div class="skill-item">A/B Testing</div>
-    <div class="skill-item">Statistical Analysis</div>
-    <div class="skill-item">Hypothesis Testing</div>
-    <div class="skill-item">MongoDB</div>
-
-    <!-- Machine Learning -->
-    <div class="skill-item">Machine Learning</div>
-    <div class="skill-item">Scikit-learn</div>
-    <div class="skill-item">Deep Learning</div>
-    <div class="skill-item">TensorFlow</div>
-    <div class="skill-item">Natural Language Processing</div>
-    <div class="skill-item">Large Language Models</div>
-    <div class="skill-item">Time Series Analysis</div>
-
-    <!-- Development & Data Engineering -->
-    <div class="skill-item">Flask</div>
-    <div class="skill-item">Streamlit</div>
-    <div class="skill-item">PySpark</div>
-
-    <!-- Cloud & Version Control -->
-    <div class="skill-item">AWS</div>
-    <div class="skill-item">Git & GitHub</div>
-
-    <!-- Analytics Communication -->
-    <div class="skill-item">Dashboard Development</div>
-    <div class="skill-item">Data Storytelling</div>
-
+<style>
+  .about .card { max-width:980px; display:grid; grid-template-columns:1.15fr 1fr; gap:34px; }
+  .who { display:flex; gap:14px; align-items:center; margin-bottom:12px; }
+  .who b { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font:400 24px "Instrument Serif", serif; color:#0b0b10;
+           background:linear-gradient(135deg, var(--rose), var(--lilac)); flex:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .chips span { font-size:12px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); }
+  .tl h4 { font:11px "JetBrains Mono", monospace; letter-spacing:.16em; color:var(--rose); text-transform:uppercase; margin:0 0 10px; }
+  .tl h4 + div, .tl div + h4 { margin-top:0; }
+  .tl .it { display:grid; grid-template-columns:96px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:13px; }
+  .tl .it:last-of-type { margin-bottom:20px; }
+  .tl .when { font:11px/1.5 "JetBrains Mono", monospace; color:var(--mute); }
+  .tl .it b { display:block; font-weight:600; font-size:14px; }
+  .tl .it span { color:var(--mute); }
+  @media (max-width:900px){ .about .card { grid-template-columns:1fr; } }
+</style>
+<section id="about" class="about c" data-shot="1">
+  <div class="card">
+    <div>
+      <div class="who"><b>A</b><div><div class="eyebrow" style="margin:0">01 — About</div><span style="color:var(--mute);font-size:13px">Koblenz, Germany · CET</span></div></div>
+      <h2>Models that answer real questions.</h2>
+      <p>I'm a Data Scientist &amp; AI Engineer doing my M.Sc. in Data Science at the University of Koblenz, where I also work as a Research Assistant in AI &amp; Data Science.</p>
+      <p>I take problems end to end — cleaning and exploring data, building and evaluating ML and deep-learning models, then shipping them as APIs, Streamlit apps, dashboards and LLM-powered tools. I've analysed 1M+ records and delivered 15+ Power BI and Tableau dashboards along the way.</p>
+      <div class="chips"><span>Python</span><span>SQL</span><span>PySpark</span><span>scikit-learn</span><span>PyTorch</span><span>TensorFlow</span><span>LLMs</span><span>RAG</span><span>FastAPI</span><span>Streamlit</span><span>Power BI</span><span>Tableau</span></div>
+    </div>
+    <div class="tl">
+      <h4>Experience</h4>
+      <div class="it"><div class="when">OCT 2025 –<br />PRESENT</div><div><b>Research Assistant, AI &amp; Data Science</b><span>University of Koblenz — 10 ML/DL models benchmarked (0.89 ROC-AUC), 30-step time-series forecasting.</span></div></div>
+      <div class="it"><div class="when">OCT 2023 –<br />MAR 2024</div><div><b>USA Healthcare Data Analyst</b><span>Medryte Healthcare — RCM reporting, KPI dashboards, XGBoost at 89% accuracy.</span></div></div>
+      <div class="it"><div class="when">JAN 2023 –<br />MAR 2023</div><div><b>Data Science Intern</b><span>AB Technologies — 1M+ transactions in PySpark, 85% demand forecast.</span></div></div>
+      <h4>Education</h4>
+      <div class="it"><div class="when">2024 –<br />PRESENT</div><div><b>M.Sc. Data Science</b><span>University of Koblenz</span></div></div>
+      <div class="it"><div class="when">2019 –<br />2023</div><div><b>B.E. Computer Science</b><span>Anna University · CGPA 9/10</span></div></div>
+      <h4>Certifications</h4>
+      <p style="font-size:13px">Google Data Analytics · DeepLearning.AI Neural Networks · Applied Data Science · ML with Python</p>
+    </div>
   </div>
 </section>
 
-
-<!-- PROJECTS -->
-<section id="projects" class="section">
-  <h2 class="projects-title">Projects</h2>
-
-  <div class="projects-grid">
-        <div class="project-card">
-      <img src="images/risk.jpg" alt="Workplace Safety Risk Intelligence Platform">
-      <h3>Workplace Safety Risk Intelligence Platform</h3>
-      <p>
-        Built an AI-powered decision support system to predict workplace accident
-        severity and assess safety risk using historical industrial accident data
-        and deep learning models.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Workplace%20Safety%20Risk%20Intelligence%20Platform" target="_blank">GitHub</a>
+<style>
+  .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:18px 24px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
+  .stats b { display:block; font:400 40px/1 "Instrument Serif", serif; }
+  .stats span { font:10px "JetBrains Mono", monospace; letter-spacing:.14em; color:var(--mute); text-transform:uppercase; }
+</style>
+<section id="lab" data-shot="2">
+  <div class="card">
+    <div class="eyebrow">02 — The lab</div>
+    <h2>Every object on this roof is generated in code.</h2>
+    <p>The city, the neon letters, the screens and the AI core are built procedurally with Three.js — no stock models, no downloaded textures. The glowing network is a real map of my skills.</p>
+    <div class="stats">
+      <div><b>4</b><span>Featured AI apps</span></div>
+      <div><b>14+</b><span>Portfolio projects</span></div>
+      <div><b>1M+</b><span>Records analysed</span></div>
+      <div><b>0</b><span>Stock 3D assets</span></div>
     </div>
-
-    <div class="project-card">
-        <img src="images/healthcare.jpg" alt="Healthcare Analytics">
-        <h3>Hospital Admission Analytics & Predictive Modeling Platform</h3>
-        <p>
-          Developed a production-ready healthcare analytics platform combining data
-          engineering, feature engineering, machine learning models, and interactive
-          Streamlit dashboards for predictive insights.
-        </p>
-        <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Hospital%20Admission%20Analytics%20%26%20Predictive%20Modeling%20Platform" target="_blank">GitHub</a>
-    </div>
-
-     <div class="project-card">
-      <img src="images/house.jpg" alt="Real-Estate Fair Value & Overpricing Predictor">
-      <h3>Real-Estate Fair Value & Overpricing Predictor</h3>
-      <p>
-        Built an uncertainty-aware machine learning system to estimate fair property
-        value, confidence intervals, and overpricing risk using tree-based models
-        and quantile regression.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Real-Estate%20Fair%20Value%20%26%20Overpricing%20Predictor" target="_blank">GitHub</a>
-    </div>   
-
-        <div class="project-card">
-      <img src="images/bigdatafraud.jpg" alt="Big Data Fraud Detection">
-      <h3>PySpark Analysis for Better Fraud Detection with Gradient Boosting</h3>
-      <p>
-        Implemented scalable fraud detection using PySpark for distributed data
-        preprocessing and feature engineering, followed by Gradient Boosting
-        classification and model evaluation.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/PySpark%20Analysis%20for%20Better%20Fraud%20Detection%20with%20Gradient%20Boosting" target="_blank">GitHub</a>
-    </div>
-  <div class="project-card">
-      <img src="images/ecommerce.jpg" alt="E-Commerce Customer Behaviour Analysis">
-      <h3>German E-Commerce Customer Behaviour Analysis</h3>
-      <p>
-        Analyzed a 100,000-row German e-commerce dataset to uncover customer behavior,
-        product performance, return trends, and seasonal purchasing patterns using EDA.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/German%20E-Commerce%20Customer%20Behaviour%20Analysis" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/netflix.jpg" alt="Netflix Content Analysis">
-      <h3>Netflix Content Analysis using MySQL</h3>
-      <p>
-        Performed end-to-end SQL-based analysis of Netflix movies and TV shows to
-        identify genre dominance, regional trends, rating distributions, and
-        time-based content patterns.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Netflix%20Content%20Analysis%20using%20MySQL" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/cricket.jpg" alt="Cricket Data Analytics">
-      <h3>Statistical Analysis of International T20 Cricket Batting Performance</h3>
-      <p>
-        Conducted a pure statistical and exploratory analysis of international T20
-        batting data using descriptive statistics, hypothesis testing, and
-        visualization to uncover performance patterns.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Statistical%20Analysis%20of%20International%20T20%20Cricket%20Batting%20Performance" target="_blank">GitHub</a>
-    </div>
-    <div class="project-card">
-      <img src="images/financialfraudanalytics.jpg" alt="Financial Fraud Analytics">
-  
-
-      <h3>Fraud Transaction Analysis using MongoDB (NoSQL) & Python ETL</h3>
-      <p>
-        Built a fraud analytics workflow using MongoDB aggregation queries and Python
-        ETL pipelines to analyze large-scale financial transactions and detect
-        suspicious behavior patterns.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Fraud%20Transaction%20Analysis%20using%20MongoDB%20(NoSQL)%20%26%20Python%20ETL" target="_blank">GitHub</a>
-    </div>
-
-      
-    <div class="project-card">
-      <img src="images/sales.jpg" alt="Retail Business Sales Analysis">
-      <h3>Retail Business Sales Analysis Using SQL and Tableau</h3>
-      <p>
-        Analyzed retail transaction data using SQL and created interactive Tableau
-        dashboards to visualize sales trends, customer behavior, and product
-        performance.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Retail%20Business%20Sales%20Analysis%20Using%20SQL%20and%20Tableau" target="_blank">GitHub</a>
-    </div>
-    
-    <div class="project-card">
-      <img src="images/music_mongodb.jpg" alt="Music Data Analytics MongoDB">
-      <h3>A NoSQL-Based Framework for Music Data Storage and Analytics Using MongoDB</h3>
-      <p>
-        Designed a scalable MongoDB-based analytics framework to explore large-scale
-        Spotify music data using advanced aggregation pipelines.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/A%20NoSQL-Based%20Framework%20for%20Music%20Data%20Storage%20and%20Analytics%20Using%20MongoDB" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/churn.jpg" alt="Customer Churn Prediction Dashboard">
-      <h3>Customer Churn Prediction Dashboard</h3>
-      <p>
-        Built an end-to-end churn prediction system for an OTT platform combining
-        synthetic data generation, machine learning models, and a Streamlit-based
-        interactive dashboard.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/StreamChurn%20AI%20%E2%80%94%20Predicting%20OTT%20User%20Churn%20Using%20Machine%20Learning" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/bayut.jpg" alt="Bayut Property Sales Intelligence">
-      <h3>Bayut Property Sales Intelligence</h3>
-      <p>
-        Performed real-estate market analysis on Bayut property listings using SQL
-        and Python, followed by advanced visual analytics and dashboards in Tableau.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Tableau%20-%20Bayut%20Property%20Sales%20Intelligence" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/ibm.jpg" alt="IBM HR Analytics Dashboard">
-      <h3>IBM HR Analytics Dashboard</h3>
-      <p>
-        Developed a Tableau dashboard using the IBM HR Employee Attrition dataset
-        to analyze workforce demographics, compensation, experience, and attrition
-        patterns for HR decision-making.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Tableau-HR%20Analytics%20on%20IBM%20Data" target="_blank">GitHub</a>
-    </div>
-
-    <div class="project-card">
-      <img src="images/restaurant.jpg" alt="World's Finest Restaurants Dashboard">
-      <h3>World’s Finest Restaurants – Global Insights Dashboard</h3>
-      <p>
-        Created a Tableau dashboard analyzing global fine-dining trends across elite
-        restaurants, focusing on pricing, ratings, cuisines, chefs, and geographic
-        distribution.
-      </p>
-      <a href="https://github.com/alfiya-ansari-175/Data-Science-Portfolio/tree/main/Tableau-World's%20Finest%20Restaurants" target="_blank">GitHub</a>
-    </div>
-
   </div>
 </section>
 
-<!-- Certifications -->
-<section id="certifications" class="section">
-  <h2 class="cert-title">Certifications</h2>
+<style>
+  .proj .card { max-width:430px; padding:0; overflow:hidden; }
+  .proj img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  .proj .body { padding:22px 26px 26px; }
+  .proj .n { font:11px "JetBrains Mono", monospace; color:var(--mute); letter-spacing:.14em; }
+  .proj .tag { color:var(--rose); font-size:14px; margin:4px 0 10px; }
+  .proj .stack { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 16px; }
+  .proj .stack span { font:10px "JetBrains Mono", monospace; letter-spacing:.08em; padding:4px 9px; border-radius:6px; border:1px solid var(--line); color:var(--mute); text-transform:uppercase; }
+  .proj .acts { display:flex; gap:8px; }
+  .proj .acts a { font-size:13px; padding:8px 14px; }
+</style>
+<div id="projects"></div>
 
-  <div class="cert-list">
-
-    <div class="cert-card">
-      <h3>Large Language Models (LLMs): Foundation Models from the Ground Up</h3>
-      <span class="cert-provider">Databricks • Jun 2025</span>
-      <p>LLM architectures, prompt engineering, and real-world generative AI applications.</p>
-      <div class="cert-tags">
-        <span>LLMs</span>
-        <span>GenAI</span>
-        <span>Prompt Engineering</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Apache Spark Programming with Databricks</h3>
-      <span class="cert-provider">Databricks • May 2025</span>
-      <p>Distributed data processing using PySpark and scalable pipelines.</p>
-      <div class="cert-tags">
-        <span>PySpark</span>
-        <span>Big Data</span>
-        <span>ETL</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Data Science Bootcamp</h3>
-      <span class="cert-provider">365 Careers • Nov 2024</span>
-      <p>End-to-end data science: preprocessing, ML, and deployment.</p>
-      <div class="cert-tags">
-        <span>Machine Learning</span>
-        <span>Data Science</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Google Data Analytics</h3>
-      <span class="cert-provider">Google • Apr 2022</span>
-      <p>EDA, dashboards, and visualization using Tableau and Python.</p>
-      <div class="cert-tags">
-        <span>EDA</span>
-        <span>Data Visualization</span>
-        <span>Tableau</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Statistics & Mathematics for Data Science</h3>
-      <span class="cert-provider">Udemy • Apr 2022</span>
-      <p>Statistical analysis, hypothesis testing, and probability concepts.</p>
-      <div class="cert-tags">
-        <span>Hypothesis Testing</span>
-        <span>Statistical Analysis</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>SQL for Data Analytics and Business Intelligence</h3>
-      <span class="cert-provider">365 Careers • Mar 2025</span>
-      <p>Advanced SQL: joins, aggregations, and analytical queries.</p>
-      <div class="cert-tags">
-        <span>SQL</span>
-        <span>Business Intelligence</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Neural Networks and Deep Learning</h3>
-      <span class="cert-provider">DeepLearning.AI • Jan 2022</span>
-      <p>Neural networks, backpropagation, and deep learning fundamentals.</p>
-      <div class="cert-tags">
-        <span>Deep Learning</span>
-        <span>Artificial Intelligence</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Machine Learning with Python</h3>
-      <span class="cert-provider">Udemy • Apr 2021</span>
-      <p>Supervised and unsupervised learning using scikit-learn.</p>
-      <div class="cert-tags">
-        <span>Machine Learning</span>
-        <span>Scikit-learn</span>
-        <span>Python</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>Big Data Fundamentals</h3>
-      <span class="cert-provider">Udemy • May 2021</span>
-      <p>Hadoop ecosystem including HDFS, Hive, and MapReduce.</p>
-      <div class="cert-tags">
-        <span>Hadoop</span>
-        <span>HDFS</span>
-        <span>Big Data</span>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <h3>MongoDB for NoSQL Databases</h3>
-      <span class="cert-provider">Udemy • Apr 2022</span>
-      <p>NoSQL modeling, CRUD operations, and aggregation pipelines.</p>
-      <div class="cert-tags">
-        <span>MongoDB</span>
-        <span>NoSQL</span>
-        <span>Database</span>
-      </div>
-    </div>
-
+<style>
+  .more .card { max-width:760px; width:100%; }
+  .list a { display:grid; grid-template-columns:1fr auto; gap:4px 16px; padding:13px 0; border-top:1px solid var(--line); text-decoration:none; transition:padding .2s; }
+  .list a:hover { padding-left:8px; }
+  .list b { font:400 22px/1.2 "Instrument Serif", serif; }
+  .list span { grid-column:1; font-size:13px; color:var(--mute); }
+  .list i { grid-row:1 / span 2; grid-column:2; align-self:center; font-style:normal; color:var(--rose); }
+</style>
+<section id="more" class="more c" data-shot="7">
+  <div class="card">
+    <div class="eyebrow">07 — Also shipped</div>
+    <h2>Machine learning, big data &amp; BI</h2>
+    <div class="list" id="list"></div>
   </div>
 </section>
 
-<footer class="site-footer">
-  <p>Copyright © 2025 Alfiya Ansari. All Rights Reserved.</p>
-</footer>
+<style>
+  .sk { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; margin-top:8px; }
+  .sk h5 { font:10px "JetBrains Mono", monospace; letter-spacing:.14em; color:var(--mute); text-transform:uppercase; margin-bottom:6px; }
+  .sk .chips { margin-top:0; }
+  .hint { font:11px "JetBrains Mono", monospace; color:var(--rose); margin-top:16px; letter-spacing:.08em; }
+  @media (max-width:900px){ .sk { grid-template-columns:1fr; } .hint { display:none; } }
+</style>
+<section id="skills" class="r" data-shot="8">
+  <div class="card">
+    <div class="eyebrow">08 — The AI core</div>
+    <h2>A neural network made of what I know.</h2>
+    <div class="sk">
+      <div><h5>Data</h5><div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>Pandas</span><span>NumPy</span><span>PySpark</span><span>Excel</span></div></div>
+      <div><h5>ML / DL</h5><div class="chips"><span>scikit-learn</span><span>PyTorch</span><span>TensorFlow</span><span>XGBoost</span><span>Time Series</span><span>Statistics</span></div></div>
+      <div><h5>AI</h5><div class="chips"><span>LLMs</span><span>RAG</span><span>NLP</span><span>Explainable AI</span><span>Feature Eng.</span></div></div>
+      <div><h5>Ship &amp; BI</h5><div class="chips"><span>FastAPI</span><span>Flask</span><span>Streamlit</span><span>React</span><span>Docker</span><span>MLflow</span><span>Airflow</span><span>AWS</span><span>Power BI</span><span>Tableau</span></div></div>
+      <div><h5>Databases</h5><div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></div></div>
+    </div>
+    <div class="hint">↖ HOVER A GLOWING NODE TO READ IT</div>
+  </div>
+</section>
 
+<style>
+  .contact .card { max-width:600px; width:100%; text-align:center; }
+  form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:22px; text-align:left; }
+  form label { font:10px "JetBrains Mono", monospace; letter-spacing:.14em; color:var(--mute); display:grid; gap:6px; }
+  form label.full { grid-column:1 / -1; }
+  input, textarea { font:16px Inter, sans-serif; color:var(--ink); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:11px 14px; width:100%; }
+  textarea { min-height:96px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--rose); outline-offset:1px; }
+  .fbtns { grid-column:1 / -1; display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+  .small { font-size:13px; color:var(--mute); margin-top:16px; }
+  @media (max-width:600px){ form { grid-template-columns:1fr; } }
+</style>
+<section id="contact" class="contact c" data-shot="9">
+  <div class="card">
+    <div class="eyebrow">09 — Say hello</div>
+    <h2>Let's build something with data.</h2>
+    <p>Open to Data Scientist, Data Analyst and ML / AI Engineer roles, internships and working-student positions — in Germany or remote.</p>
+    <form id="form">
+      <label>NAME<input id="fName" required autocomplete="name" /></label>
+      <label>EMAIL<input id="fMail" type="email" required autocomplete="email" /></label>
+      <label class="full">MESSAGE<textarea id="fMsg" required placeholder="What are we building?"></textarea></label>
+      <div class="fbtns">
+        <button class="btn solid" type="submit">Send</button>
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/alfiyaansari42" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/alfiya-ansari-42" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </form>
+    <p class="small">The form opens your mail app with the message filled in. Or email alfiyaansari42x@gmail.com directly.</p>
+  </div>
+</section>
+</main>
 
-<script src="script.js"></script>
+<style>
+  footer { position:relative; z-index:5; text-align:center; padding:28px; font:11px "JetBrains Mono", monospace; letter-spacing:.12em; color:var(--mute); }
+  #tip { position:fixed; z-index:40; pointer-events:none; padding:7px 12px; border-radius:10px; font-size:13px; background:rgba(9,11,18,.92);
+         border:1px solid var(--rose); opacity:0; transition:opacity .15s; transform:translate(14px,-50%); white-space:nowrap; }
+  #tip small { display:block; font:10px "JetBrains Mono", monospace; color:var(--rose); letter-spacing:.12em; text-transform:uppercase; }
+  #toast { position:fixed; left:50%; bottom:28px; z-index:45; transform:translate(-50%,16px); background:var(--cream); color:#0b0b10; font-size:14px; font-weight:500;
+           padding:10px 18px; border-radius:999px; opacity:0; transition:all .3s; pointer-events:none; }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+  #hot { position:fixed; inset:0; z-index:20; pointer-events:none; display:none; }
+  body.studio #hot { display:block; }
+  #hot button { position:absolute; pointer-events:auto; transform:translate(-50%,-50%); font:10px "JetBrains Mono", monospace; letter-spacing:.14em;
+                text-transform:uppercase; color:var(--ink); background:rgba(9,11,18,.78); border:1px solid rgba(249,168,212,.55); border-radius:999px;
+                padding:7px 12px; cursor:pointer; display:flex; align-items:center; gap:7px; }
+  #hot button::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--rose); box-shadow:0 0 8px var(--rose); }
+  #hot button:hover { background:var(--rose); color:#0b0b10; }
+  #exit { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:35; display:none; font:11px "JetBrains Mono", monospace; letter-spacing:.12em; color:var(--mute); }
+  body.studio #exit { display:block; }
+</style>
+<footer>PROCEDURAL 3D WITH THREE.JS · DESIGNED &amp; BUILT BY ALFIYA ANSARI · <span id="yr"></span></footer>
+<div id="tip"></div>
+<div id="toast"></div>
+<div id="hot"></div>
+<div id="exit">INSIDE THE LAB — DRAG TO LOOK · CLICK OBJECTS · ESC TO EXIT</div>
+
+<script>
+{
+  const projects = [
+    { id:'veriskill', title:'VeriSkill', tag:'AI-powered candidate assessment.', img:'https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/veriskill.jpg',
+      text:'Companies upload a job description; candidates get resume-to-role skill matching and a four-round AI interview by voice or text. Recruiters receive evidence-based PDF reports — the AI gathers evidence, people decide.',
+      stack:['FastAPI','React','TypeScript','OpenAI','Speech-to-text'], url:'https://github.com/alfiya-ansari-42/VeriSkill-AI-Powered-Candidate-Assessment-Platform' },
+    { id:'ehr', title:'Hybrid XAI for EHR Repair', tag:'Master\'s thesis · healthcare AI.', img:'https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/ehr-xai.jpg',
+      text:'Detects and repairs seven categories of electronic-health-record data-quality issues by routing each to rules, statistics or an LLM — with Human-in-the-Loop review, explanations and a full audit trail.',
+      stack:['Python','Pandas','LLM','FastAPI','React'], url:'https://github.com/alfiya-ansari-42/Hybrid-Explainable-AI-Framework-for-EHR-Data-Repair' },
+    { id:'rag', title:'Enterprise RAG Assistant', tag:'Ask your documents anything.', img:'https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/rag-assistant.jpg',
+      text:'Upload company PDFs, explore AI-discovered topics and ask questions in plain language. Every answer is grounded in retrieved passages and cites the exact pages it came from.',
+      stack:['RAG','Qdrant','OpenAI','FastAPI','React 19'], url:'https://github.com/alfiya-ansari-42/Enterprise-RAG-Knowledge-Assistant' },
+    { id:'insightiq', title:'InsightIQ', tag:'An automated data analyst.', img:'https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/insightiq.jpg',
+      text:'Drop in a CSV or Excel file and get automatic profiling, KPIs, a four-sheet interactive dashboard, AI business insights and meeting-ready talking points exported as PDF.',
+      stack:['Pandas','FastAPI','React','OpenAI','Vite'], url:'https://github.com/alfiya-ansari-42/InsightIQ-AI-Powered-Automated-Data-Analyst' },
+  ];
+  window.PROJECTS = projects;
+  document.getElementById('projects').innerHTML = projects.map((p, i) => `
+    <section id="work${i ? '-' + (i + 1) : ''}" class="proj ${i % 2 ? '' : 'r'}" data-shot="${3 + i}">
+      <div class="card">
+        <img src="${p.img}" alt="${p.title} preview" loading="lazy" />
+        <div class="body">
+          <div class="n">0${i + 3} — PROJECT ${i + 1} / 4</div>
+          <h3>${p.title}</h3>
+          <div class="tag">${p.tag}</div>
+          <p>${p.text}</p>
+          <div class="stack">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>
+          <div class="acts"><a class="btn solid" href="${p.url}" target="_blank" rel="noopener">Code ↗</a><a class="btn" href="${p.url}#readme" target="_blank" rel="noopener">Case study ↗</a></div>
+        </div>
+      </div>
+    </section>`).join('');
+
+  const base = 'https://github.com/alfiya-ansari-42/Data-Science-Portfolio/tree/main/';
+  const more = [
+    ['Real-Estate Fair Value Predictor', 'XGBoost + LightGBM quantile bands on 46K German listings, served with Flask.', 'Real-Estate%20Fair%20Value%20%26%20Overpricing%20Predictor'],
+    ['Hospital Admission Analytics', 'Predicts stay length, ICU need and discharge outcome — Streamlit app.', 'Hospital%20Admission%20Analytics%20%26%20Predictive%20Modeling%20Platform'],
+    ['PySpark Fraud Detection', 'Distributed Spark ML pipeline, gradient-boosted trees, F1 0.987.', 'PySpark%20Analysis%20for%20Better%20Fraud%20Detection%20with%20Gradient%20Boosting'],
+    ['Workplace Safety Risk AI', 'Keras model predicting industrial accident severity, Flask UI.', 'Workplace%20Safety%20Risk%20Intelligence%20Platform'],
+    ['StreamChurn AI', 'OTT churn prediction with an interactive Streamlit dashboard.', 'StreamChurn%20AI%20%E2%80%94%20Predicting%20OTT%20User%20Churn%20Using%20Machine%20Learning'],
+    ['German E-Commerce Behaviour', 'Customers, returns and seasonality across 100K transactions.', 'German%20E-Commerce%20Customer%20Behaviour%20Analysis'],
+    ['T20 Cricket Statistics', 'Descriptive statistics and hypothesis testing on batting careers.', 'Statistical%20Analysis%20of%20International%20T20%20Cricket%20Batting%20Performance'],
+    ['Spotify Music Analytics', 'MongoDB aggregation pipelines over 85K+ tracks.', 'A%20NoSQL-Based%20Framework%20for%20Music%20Data%20Storage%20and%20Analytics%20Using%20MongoDB'],
+    ['Netflix Content Analysis', 'MySQL joins, subqueries and window functions on the Netflix catalogue.', 'Netflix%20Content%20Analysis%20using%20MySQL'],
+    ['Bayut Property Intelligence', 'SQL + Python cleaning and a Tableau dashboard of AED 156.7B in sales.', 'Tableau%20-%20Bayut%20Property%20Sales%20Intelligence'],
+    ['Fraud Transaction Analysis', 'MongoDB aggregation and Python ETL for financial transaction risk analysis.', 'Fraud%20Transaction%20Analysis%20using%20MongoDB%20%28NoSQL%29%20%26%20Python%20ETL'],
+    ['Retail Business Sales Analysis', 'SQL analysis and Tableau reporting on sales, customers and product performance.', 'Retail%20Business%20Sales%20Analysis%20Using%20SQL%20and%20Tableau'],
+    ['IBM HR Analytics Dashboard', 'Tableau analysis of employee attrition, demographics and compensation.', 'Tableau-HR%20Analytics%20on%20IBM%20Data'],
+    ['World’s Finest Restaurants', 'Tableau exploration of restaurant pricing, ratings, cuisines and geography.', 'Tableau-World%27s%20Finest%20Restaurants'],
+  ];
+  document.getElementById('list').innerHTML = more.map(([n, d, p]) => `<a href="${base}${p}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><i>↗</i></a>`).join('')
+    + `<a href="https://github.com/alfiya-ansari-42/Data-Science-Portfolio" target="_blank" rel="noopener"><b>Full Data Science Portfolio</b><span>Every notebook, dataset and dashboard in one repository.</span><i>↗</i></a>`;
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+  window.toast = toast;
+  document.getElementById('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText('alfiyaansari42x@gmail.com'); toast('Email copied'); } catch { toast('alfiyaansari42x@gmail.com'); }
+  };
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('fName').value, m = document.getElementById('fMail').value, b = document.getElementById('fMsg').value;
+    location.href = `mailto:alfiyaansari42x@gmail.com?subject=${encodeURIComponent('Hello from ' + n)}&body=${encodeURIComponent(b + '\n\n— ' + n + ' (' + m + ')')}`;
+    toast('Opening your mail app…');
+  });
+
+  const secs = [...document.querySelectorAll('main section')];
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.3 });
+  secs.forEach(s => io.observe(s));
+
+  window.__hideLoader = () => document.getElementById('loader').classList.add('done');
+  setTimeout(window.__hideLoader, 8000);
+}
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+
+const lp = document.getElementById('lp'), lb = document.getElementById('lb');
+const setLoad = v => { lp.textContent = Math.round(v) + '%'; lb.style.setProperty('--p', v + '%'); };
+setLoad(8);
+
+const STILL = new URLSearchParams(location.search).has('still');
+const mobile = matchMedia('(max-width: 900px)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 900);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const ROSE = new THREE.Color(0xf9a8d4), LILAC = new THREE.Color(0xc4b5fd), CYAN = new THREE.Color(0x67e8f9), WARM = new THREE.Color(0xffd29a), MINT = new THREE.Color(0x6ee7b7);
+
+// ---------- sky (night <-> dusk) ----------
+const skyU = { top: { value: new THREE.Color(0x03040a) }, mid: { value: new THREE.Color(0x0b0d1c) }, low: { value: new THREE.Color(0x1c1230) } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+  vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: 'uniform vec3 top, mid, low; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.08 ? mix(mid, top, smoothstep(.08,.6,h)) : mix(low, mid, smoothstep(-.15,.08,h)); gl_FragColor = vec4(c,1.); }'
+}));
+scene.add(sky);
+const NIGHT = { top: 0x03040a, mid: 0x0b0d1c, low: 0x1c1230, fog: 0x0d0b1a, moon: 0xfde2c8, hemi: 0.55 };
+const DUSK  = { top: 0x0c1230, mid: 0x47305e, low: 0xe3876b, fog: 0x553252, moon: 0xffb08a, hemi: 1.1 };
+scene.fog = new THREE.FogExp2(NIGHT.fog, 0.0062);
+
+// stars + moon
+const stars = new THREE.BufferGeometry(); const sp = [];
+for (let i = 0; i < 1800; i++) { const th = rnd() * 6.283, ph = rnd() * 1.3, r = 500; sp.push(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) + 10, r * Math.sin(ph) * Math.sin(th)); }
+stars.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+const starPts = new THREE.Points(stars, new THREE.PointsMaterial({ size: 1.3, color: 0xcbd5e1, fog: false, transparent: true, opacity: .85, sizeAttenuation: false }));
+scene.add(starPts);
+const moon = new THREE.Mesh(new THREE.SphereGeometry(14, 32, 16), new THREE.MeshBasicMaterial({ color: NIGHT.moon, fog: false, toneMapped: false }));
+moon.position.set(150, 120, -380); scene.add(moon);
+setLoad(18);
+
+// ---------- city below the roof ----------
+const ROOF_Y = 0, GROUND = -70;
+const blds = [];
+for (let i = 0; i < (mobile ? 260 : 420); i++) {
+  const a = rnd() * 6.283, r = 52 + Math.pow(rnd(), .7) * 190;
+  const x = Math.cos(a) * r, z = Math.sin(a) * r;
+  const h = 25 + rnd() * 70 + (rnd() < .12 ? 45 : 0);
+  blds.push({ x, z, h, w: 8 + rnd() * 10, d: 8 + rnd() * 10 });
+}
+const bGeo = new THREE.BoxGeometry(1, 1, 1); bGeo.translate(0, .5, 0);
+const bMesh = new THREE.InstancedMesh(bGeo, new THREE.MeshStandardMaterial({ color: 0x0a0c16, roughness: .85, metalness: .2 }), blds.length);
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3();
+blds.forEach((b, k) => { m4.compose(p3.set(b.x, GROUND, b.z), q, s3.set(b.w, b.h, b.d)); bMesh.setMatrixAt(k, m4); });
+scene.add(bMesh);
+// windows as points on building faces
+const wp = [], wc = [];
+blds.forEach(b => {
+  const floors = Math.floor(b.h / 3.2);
+  for (const face of [0, 1, 2, 3]) {
+    const cols = Math.floor((face < 2 ? b.w : b.d) / 2.2);
+    for (let f = 1; f < floors; f++) for (let c = 0; c < cols; c++) {
+      if (rnd() > .34) continue;
+      const u = (c + .5) / cols - .5, y = GROUND + f * 3.2;
+      let x = b.x, z = b.z;
+      if (face === 0) { x += u * b.w; z += b.d / 2 + .05; } else if (face === 1) { x += u * b.w; z -= b.d / 2 + .05; }
+      else if (face === 2) { x += b.w / 2 + .05; z += u * b.d; } else { x -= b.w / 2 + .05; z += u * b.d; }
+      wp.push(x, y, z);
+      const col = rnd() < .78 ? WARM : rnd() < .5 ? CYAN : ROSE;
+      const k = .55 + rnd() * .6; wc.push(col.r * k, col.g * k, col.b * k);
+    }
+  }
+});
+const wGeo = new THREE.BufferGeometry();
+wGeo.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3));
+wGeo.setAttribute('color', new THREE.Float32BufferAttribute(wc, 3));
+scene.add(new THREE.Points(wGeo, new THREE.PointsMaterial({ size: .9, vertexColors: true, toneMapped: false })));
+// rooftop beacons on tall buildings
+const beacons = [];
+blds.filter(b => b.h > 80).forEach(b => {
+  const l = new THREE.Mesh(new THREE.SphereGeometry(.6, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff4d6d, toneMapped: false }));
+  l.position.set(b.x, GROUND + b.h + .8, b.z); l.userData.blink = rnd() * 6; scene.add(l); beacons.push(l);
+});
+setLoad(35);
+
+// ---------- the roof ----------
+const roofMat = new THREE.MeshStandardMaterial({ color: 0x14151f, roughness: .9, metalness: .1 });
+const base = new THREE.Mesh(new THREE.BoxGeometry(64, 70, 48), new THREE.MeshStandardMaterial({ color: 0x0b0c14, roughness: .9 }));
+base.position.set(0, ROOF_Y - 35.01, 0); scene.add(base);
+const roof = new THREE.Mesh(new THREE.BoxGeometry(64, .6, 48), roofMat); roof.position.y = ROOF_Y - .3; scene.add(roof);
+// floor tiles grid
+const tiles = new THREE.GridHelper(64, 32, 0x262838, 0x1b1d2a); tiles.scale.z = 48 / 64; tiles.position.y = .01; scene.add(tiles);
+// parapet + neon edge
+const parMat = new THREE.MeshStandardMaterial({ color: 0x1b1c28, roughness: .8 });
+[[0, -24, 64, .6], [0, 24, 64, .6], [-32, 0, .6, 48], [32, 0, .6, 48]].forEach(([x, z, w, d]) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1.1, d), parMat); m.position.set(x, .55, z); scene.add(m);
+});
+const edgePts = [V(-32, 1.12, -24), V(32, 1.12, -24), V(32, 1.12, 24), V(-32, 1.12, 24), V(-32, 1.12, -24)];
+const edge = new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePts), new THREE.LineBasicMaterial({ color: 0xf9a8d4, toneMapped: false }));
+edge.material.color.multiplyScalar(1.6); scene.add(edge);
+// glass railing posts
+const postGeo = new THREE.CylinderGeometry(.06, .06, 1.6, 6);
+const postMesh = new THREE.InstancedMesh(postGeo, new THREE.MeshStandardMaterial({ color: 0x3b3f55, metalness: .8, roughness: .3 }), 64);
+let pi = 0;
+for (let x = -32; x <= 32 && pi < 64; x += 4) for (const z of [-24, 24]) if (pi < 64) { m4.compose(p3.set(x, 1.9, z), q, s3.set(1, 1, 1)); postMesh.setMatrixAt(pi++, m4); }
+postMesh.count = pi; scene.add(postMesh);
+// fairy string lights across the back of the roof
+const fl = [], fc = [];
+for (let s = 0; s < 4; s++) {
+  const x0 = -30 + s * 15, x1 = x0 + 15;
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24, x = x0 + (x1 - x0) * t, y = 6.5 - Math.sin(t * Math.PI) * 1.6;
+    fl.push(x, y, -21.5); const c = i % 3 === 0 ? ROSE : WARM; fc.push(c.r * 1.8, c.g * 1.8, c.b * 1.8);
+  }
+}
+const flGeo = new THREE.BufferGeometry(); flGeo.setAttribute('position', new THREE.Float32BufferAttribute(fl, 3)); flGeo.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3));
+const fairy = new THREE.Points(flGeo, new THREE.PointsMaterial({ size: .32, vertexColors: true, toneMapped: false }));
+scene.add(fairy);
+for (let s = 0; s <= 4; s++) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 6.6, 6), parMat); pole.position.set(-30 + s * 15, 3.3, -21.5); scene.add(pole); }
+
+// ---------- neon name letters ----------
+const nameGroup = new THREE.Group(); scene.add(nameGroup);
+new FontLoader().load('assets/font.json', font => {
+  const mk = (txt, size, col, y) => {
+    const g = new TextGeometry(txt, { font, size, depth: .5, curveSegments: 6, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 2 });
+    g.computeBoundingBox(); g.translate(-(g.boundingBox.max.x - g.boundingBox.min.x) / 2, 0, 0);
+    const face = new THREE.MeshStandardMaterial({ color: 0x1a1426, emissive: col, emissiveIntensity: 1.05, roughness: .4 });
+    const m = new THREE.Mesh(g, face); m.position.y = y; nameGroup.add(m); return m;
+  };
+  mk('ALFIYA ANSARI', 2.7, ROSE, 1.2);
+  mk('DATA SCIENCE  +  AI', .85, LILAC, 4.8);
+  nameGroup.position.set(-4, 0, -16);
+});
+// sign base
+const plinth = new THREE.Mesh(new THREE.BoxGeometry(30, 1.2, 2.4), parMat); plinth.position.set(-4, .6, -16); scene.add(plinth);
+const signLight = new THREE.PointLight(0xf9a8d4, 60, 26, 1.6); signLight.position.set(-4, 4, -12); scene.add(signLight);
+
+// ---------- studio corner: desk, monitor, lamp, chair ----------
+const studio = new THREE.Group(); studio.position.set(-19, 0, 8); scene.add(studio);
+const wood = new THREE.MeshStandardMaterial({ color: 0x2a1f22, roughness: .6 });
+const metal = new THREE.MeshStandardMaterial({ color: 0x2b2f42, metalness: .7, roughness: .35 });
+const top = new THREE.Mesh(new THREE.BoxGeometry(7, .25, 3.2), wood); top.position.y = 2.6; studio.add(top);
+[[-3.2, -1.4], [3.2, -1.4], [-3.2, 1.4], [3.2, 1.4]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(.18, 2.5, .18), metal); l.position.set(x, 1.25, z); studio.add(l); });
+const tex = new THREE.TextureLoader();
+const loadTex = u => { const t = tex.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const monitor = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.5, .14), metal); monitor.position.set(0, 4.35, -.9); studio.add(monitor);
+const monScr = new THREE.Mesh(new THREE.PlaneGeometry(4, 2.25), new THREE.MeshBasicMaterial({ map: loadTex('https://raw.githubusercontent.com/alfiya-ansari-42/alfiya-ansari-3d-portfolio/main/assets/insightiq.jpg'), toneMapped: false }));
+monScr.position.set(0, 4.35, -.82); studio.add(monScr);
+const stand = new THREE.Mesh(new THREE.BoxGeometry(.25, 1.1, .25), metal); stand.position.set(0, 3.1, -.95); studio.add(stand);
+const kb = new THREE.Mesh(new THREE.BoxGeometry(2.4, .08, .8), new THREE.MeshStandardMaterial({ color: 0x1e2030, emissive: 0x6b4c9a, emissiveIntensity: .35 })); kb.position.set(-.2, 2.77, .6); studio.add(kb);
+const mug = new THREE.Mesh(new THREE.CylinderGeometry(.22, .2, .45, 16), new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: .5 })); mug.position.set(2.2, 2.95, .5); studio.add(mug);
+// lamp
+const lamp = new THREE.Group(); lamp.position.set(-2.6, 2.72, -.4); studio.add(lamp);
+const lBase = new THREE.Mesh(new THREE.CylinderGeometry(.4, .45, .12, 20), metal); lamp.add(lBase);
+const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.8, 6), metal); arm1.position.set(.25, .9, 0); arm1.rotation.z = -.28; lamp.add(arm1);
+const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.3, 6), metal); arm2.position.set(.85, 1.95, 0); arm2.rotation.z = -1.2; lamp.add(arm2);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(.45, .6, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xf3e9dc, side: THREE.DoubleSide, roughness: .5 }));
+shade.position.set(1.45, 2.0, 0); shade.rotation.z = .5; lamp.add(shade);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffe4b5, toneMapped: false }));
+bulb.material.color.multiplyScalar(3); bulb.position.set(1.5, 1.82, 0); lamp.add(bulb);
+const lampLight = new THREE.PointLight(0xffc98a, 40, 14, 1.8); lampLight.position.set(1.5, 1.6, 0); lamp.add(lampLight);
+// chair
+const chair = new THREE.Group(); chair.position.set(0, 0, 2.6); studio.add(chair);
+const seat = new THREE.Mesh(new THREE.BoxGeometry(1.6, .2, 1.6), new THREE.MeshStandardMaterial({ color: 0x3b2a4a, roughness: .7 })); seat.position.y = 1.5; chair.add(seat);
+const back = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.8, .2), seat.material); back.position.set(0, 2.5, .75); chair.add(back);
+const cpost = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 1.4, 8), metal); cpost.position.y = .75; chair.add(cpost);
+// plant
+const pot = new THREE.Mesh(new THREE.CylinderGeometry(.6, .45, 1, 16), new THREE.MeshStandardMaterial({ color: 0xe9d5c4, roughness: .6 })); pot.position.set(4.6, .5, -1); studio.add(pot);
+for (let i = 0; i < 9; i++) { const lf = new THREE.Mesh(new THREE.SphereGeometry(.45, 10, 8), new THREE.MeshStandardMaterial({ color: 0x2f6b4f, roughness: .8 }));
+  lf.scale.set(.6, 1.4, .3); lf.position.set(4.6 + Math.cos(i) * .35, 1.5 + (i % 3) * .35, -1 + Math.sin(i * 2) * .35); lf.rotation.set(rnd() - .5, i, (rnd() - .5) * .8); studio.add(lf); }
+setLoad(48);
+
+// ---------- AI rack (server) ----------
+const rack = new THREE.Group(); rack.position.set(-28, 0, -15); scene.add(rack);
+const cab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 7, 2.4), new THREE.MeshStandardMaterial({ color: 0x10121c, metalness: .6, roughness: .35 })); cab.position.y = 3.5; rack.add(cab);
+const LED_N = 84; const leds = new THREE.InstancedMesh(new THREE.BoxGeometry(.16, .07, .04), new THREE.MeshBasicMaterial({ toneMapped: false }), LED_N);
+for (let i = 0; i < LED_N; i++) { m4.compose(p3.set(-1.2 + (i % 12) * .22, .8 + Math.floor(i / 12) * .85, 1.22), q, s3.set(1, 1, 1)); leds.setMatrixAt(i, m4); leds.setColorAt(i, CYAN); }
+rack.add(leds);
+const rackLight = new THREE.PointLight(0x67e8f9, 18, 10, 2); rackLight.position.set(0, 4, 2.5); rack.add(rackLight);
+
+// ---------- project screens ----------
+const SC = V(2, 4.6, 4);
+const screenSpots = [V(21, 4.6, -14), V(27, 4.6, -1), V(26, 4.6, 12), V(15, 4.6, 19)];
+const screens = [];
+(window.PROJECTS || []).forEach((p, i) => {
+  const g = new THREE.Group(); g.position.copy(screenSpots[i]); g.lookAt(SC.x, 4.6, SC.z); scene.add(g);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(9.4, 5.5, .25), new THREE.MeshStandardMaterial({ color: 0x0b0c14, metalness: .5, roughness: .4 }));
+  g.add(frame);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(8.9, 5.0), new THREE.MeshBasicMaterial({ map: loadTex(p.img), toneMapped: false, color: 0xbfbfbf }));
+  scr.position.z = .14; g.add(scr);
+  const glowEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(9.5, 5.6)), new THREE.LineBasicMaterial({ color: new THREE.Color(0xf9a8d4).multiplyScalar(2), toneMapped: false }));
+  glowEdge.position.z = .16; g.add(glowEdge);
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.9, .3), metal); leg.position.y = -3.7; g.add(leg);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(2.4, .15, 1.2), metal); foot.position.y = -4.55; g.add(foot);
+  scr.userData = { project: p, idx: i };
+  screens.push({ g, scr, edge: glowEdge });
+});
+
+// ---------- AI core: neural network of skills ----------
+const layers = [
+  { name: 'Data', color: CYAN, skills: ['Python', 'SQL', 'R', 'Pandas', 'NumPy', 'PySpark', 'Excel'] },
+  { name: 'ML / DL', color: LILAC, skills: ['scikit-learn', 'PyTorch', 'TensorFlow', 'XGBoost', 'Time Series', 'Statistics'] },
+  { name: 'AI', color: ROSE, skills: ['LLMs', 'RAG', 'NLP', 'Explainable AI', 'Feature Eng.'] },
+  { name: 'Ship & BI', color: MINT, skills: ['FastAPI', 'Streamlit', 'Docker', 'MLflow', 'Power BI', 'Tableau'] },
+];
+const core = new THREE.Group(); core.position.set(-21, 10, -6); core.scale.setScalar(.62); scene.add(core);
+const nodes = [];
+layers.forEach((L, li) => L.skills.forEach((sk, k) => {
+  const n = L.skills.length, a = (k / n) * 6.283 + li * .6, r = 2 + n * .5;
+  nodes.push({ pos: V((li - 1.5) * 6, Math.sin(a) * r, Math.cos(a) * r), layer: li, skill: sk, color: L.color, group: L.name });
+}));
+const nodeMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 20, 14), new THREE.MeshBasicMaterial({ toneMapped: false }), nodes.length);
+nodes.forEach((n, k) => { m4.compose(n.pos, q, s3.set(1, 1, 1)); nodeMesh.setMatrixAt(k, m4); nodeMesh.setColorAt(k, n.color.clone().multiplyScalar(1.7)); });
+core.add(nodeMesh);
+const edges = []; nodes.forEach(a => nodes.forEach(b => { if (b.layer === a.layer + 1) edges.push([a, b]); }));
+const ep = new Float32Array(edges.length * 6), ec = new Float32Array(edges.length * 6);
+edges.forEach(([a, b], k) => { ep.set([a.pos.x, a.pos.y, a.pos.z, b.pos.x, b.pos.y, b.pos.z], k * 6); ec.set([a.color.r * .45, a.color.g * .45, a.color.b * .45, b.color.r * .45, b.color.g * .45, b.color.b * .45], k * 6); });
+const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(ep, 3)); eg.setAttribute('color', new THREE.BufferAttribute(ec, 3));
+core.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .45, blending: THREE.AdditiveBlending, depthWrite: false })));
+const SIG = mobile ? 60 : 130;
+const sigs = Array.from({ length: SIG }, () => ({ e: Math.floor(rnd() * edges.length), t: rnd(), v: .3 + rnd() * .5 }));
+const sPos = new Float32Array(SIG * 3), sCol = new Float32Array(SIG * 3);
+const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sPos, 3)); sg.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
+core.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: .4, vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })));
+// holo pedestal under the core
+const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.6, .8, 32), metal); ped.position.set(-21, .4, -6); scene.add(ped);
+const holoBeam = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 2, 8, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xc4b5fd, transparent: true, opacity: .06, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+holoBeam.position.set(-21, 5, -6); scene.add(holoBeam);
+const holoRing = new THREE.Mesh(new THREE.TorusGeometry(2.3, .05, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xc4b5fd).multiplyScalar(2), toneMapped: false }));
+holoRing.rotation.x = Math.PI / 2; holoRing.position.set(-21, .85, -6); scene.add(holoRing);
+setLoad(60);
+
+// ---------- meteors ----------
+const meteors = Array.from({ length: 6 }, () => {
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(-9, -2.5, 0)]), new THREE.LineBasicMaterial({ color: 0xfde2c8, transparent: true, opacity: 0, fog: false, toneMapped: false }));
+  l.userData = { t: rnd() * 8, speed: 60 + rnd() * 40 }; scene.add(l); return l;
+});
+
+// ---------- lights ----------
+const hemi = new THREE.HemisphereLight(0x6d6aa8, 0x0a0814, NIGHT.hemi); scene.add(hemi);
+const moonLight = new THREE.DirectionalLight(0xbfc8ff, .45); moonLight.position.set(150, 120, -380); scene.add(moonLight);
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? .55 : .7, .45, .55));
+composer.addPass(new OutputPass());
+
+// ---------- camera shots (one per section) ----------
+const shotFor = i => { // head-on to screen i; screen sits on the side away from the card
+  const sp = screenSpots[i], dir = V(SC.x - sp.x, 0, SC.z - sp.z).normalize();
+  const right = V(dir.z, 0, -dir.x); // camera's right when looking back at the screen
+  const shift = right.multiplyScalar(i % 2 ? -2.4 : 2.4);
+  return [sp.clone().add(dir.clone().multiplyScalar(14)).add(V(0, .4, 0)), sp.clone().add(shift)];
+};
+const shots = [
+  [V(-6, 13, 32), V(-17, 4.5, -14)],  // 0 home: the neon name across the roof
+  [V(-8, 22, 40), V(-8, 2, -2)],    // 1 about: high over the whole roof
+  [V(-14, 6, 20), V(-20, 4, 6)],    // 2 lab: at the desk
+  shotFor(0), shotFor(1), shotFor(2), shotFor(3), // 3-6 projects
+  [V(46, 34, 46), V(0, 0, 0)],      // 7 more: city overview
+  [V(-4, 11, 10), V(-25, 10, -8)],  // 8 skills: AI core
+  [V(0, 26, 70), V(0, 6, -10)],     // 9 contact: pull back
+];
+const posC = new THREE.CatmullRomCurve3(shots.map(s => s[0]), false, 'centripetal', .4);
+const tgtC = new THREE.CatmullRomCurve3(shots.map(s => s[1]), false, 'centripetal', .4);
+const secEls = [...document.querySelectorAll('main section')];
+function sectionF() { // fractional section index from scroll
+  const centers = secEls.map(s => s.offsetTop + s.offsetHeight / 2 - innerHeight / 2);
+  const y = scrollY;
+  if (y <= centers[0]) return 0;
+  for (let i = 0; i < centers.length - 1; i++) if (y < centers[i + 1]) {
+    const t = (y - centers[i]) / (centers[i + 1] - centers[i]);
+    return i + t * t * (3 - 2 * t);
+  }
+  return centers.length - 1;
+}
+let f = sectionF();
+
+// ---------- interaction ----------
+const tip = document.getElementById('tip');
+const mouse = new THREE.Vector2(), ndc = new THREE.Vector2(9, 9);
+addEventListener('pointermove', e => {
+  mouse.set(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5);
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px';
+});
+const ray = new THREE.Raycaster();
+let hovered = -1;
+function pickNodes() {
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(nodeMesh)[0], id = hit ? hit.instanceId : -1;
+  if (id === hovered) return;
+  if (hovered >= 0) { m4.compose(nodes[hovered].pos, q, s3.set(1, 1, 1)); nodeMesh.setMatrixAt(hovered, m4); }
+  if (id >= 0) { m4.compose(nodes[id].pos, q, s3.set(1.8, 1.8, 1.8)); nodeMesh.setMatrixAt(id, m4);
+    tip.innerHTML = `<small>${nodes[id].group}</small>${nodes[id].skill}`; tip.style.borderColor = '#' + nodes[id].color.getHexString(); }
+  nodeMesh.instanceMatrix.needsUpdate = true; tip.style.opacity = id >= 0 ? 1 : 0; hovered = id;
+}
+
+// studio (free look) mode
+const controls = new OrbitControls(camera, canvas);
+controls.enabled = false; controls.enableDamping = true; controls.maxPolarAngle = Math.PI / 2.05; controls.minDistance = 6; controls.maxDistance = 90;
+let studioOn = false, fly = null;
+const hotspots = [
+  { label: 'Desk', at: V(-19, 4.4, 7.2), cam: V(-15, 6, 16) },
+  { label: 'Lamp', at: V(-20.2, 5, 7.6), cam: V(-17, 6.5, 13), act: () => { lampLight.intensity = lampLight.intensity ? 0 : 40; bulb.visible = !!lampLight.intensity; toast(lampLight.intensity ? 'Lamp on' : 'Lamp off'); } },
+  { label: 'AI Rack', at: V(-28, 7.6, -15), cam: V(-18, 8, -4), act: () => toast('AI rack — where the LLM, RAG and model-training experiments live') },
+  { label: 'AI Core', at: V(-21, 13.5, -6), cam: V(-8, 12, 6) },
+  { label: 'Screens', at: V(24, 8, 3), cam: V(0, 10, 6) },
+  { label: 'Name', at: V(-4, 7, -16), cam: V(-4, 7, 8) },
+  { label: 'Exit', at: null },
+];
+const hot = document.getElementById('hot');
+hot.innerHTML = hotspots.map((h, i) => `<button data-i="${i}">${h.label}</button>`).join('');
+const hotBtns = [...hot.children];
+hot.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const h = hotspots[+b.dataset.i];
+  if (!h.at) return setStudio(false);
+  fly = { from: camera.position.clone(), to: h.cam, tFrom: controls.target.clone(), tTo: h.at, t: 0 };
+  h.act && h.act();
+});
+function setStudio(on) {
+  studioOn = on; document.body.classList.toggle('studio', on); bStudio.classList.toggle('on', on);
+  controls.enabled = on;
+  if (on) { stopTour(); controls.target.copy(V(-4, 4, 0)); fly = { from: camera.position.clone(), to: V(10, 20, 44), tFrom: controls.target.clone(), tTo: V(-4, 4, 0), t: 0 }; }
+}
+addEventListener('keydown', e => { if (e.key === 'Escape' && studioOn) setStudio(false); });
+canvas.addEventListener('click', () => {
+  if (!studioOn) return;
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects([...screens.map(s => s.scr), cab, bulb, shade, monScr], false)[0];
+  if (!hit) return;
+  const o = hit.object;
+  if (o.userData.project) { toast(o.userData.project.title + ' — opening on GitHub'); setTimeout(() => window.open(o.userData.project.url, '_blank', 'noopener'), 500); }
+  else if (o === cab) hotspots[2].act();
+  else if (o === bulb || o === shade) hotspots[1].act();
+  else if (o === monScr) toast('InsightIQ running on the desk monitor');
+});
+const bStudio = document.getElementById('bStudio');
+bStudio.onclick = () => setStudio(!studioOn);
+
+// tour (auto-scroll)
+const bTour = document.getElementById('bTour');
+let touring = false;
+function stopTour() { touring = false; bTour.classList.remove('on'); }
+bTour.onclick = () => {
+  if (touring) return stopTour();
+  if (studioOn) setStudio(false);
+  touring = true; bTour.classList.add('on');
+  if (scrollY + innerHeight >= document.body.scrollHeight - 4) scrollTo({ top: 0, behavior: 'instant' });
+};
+addEventListener('wheel', stopTour, { passive: true }); addEventListener('touchstart', stopTour, { passive: true });
+
+// dusk / night
+const bDusk = document.getElementById('bDusk');
+let duskT = 0, duskTarget = 0;
+bDusk.onclick = () => { duskTarget = duskTarget ? 0 : 1; bDusk.classList.toggle('on', !!duskTarget); };
+const cA = new THREE.Color(), cB = new THREE.Color();
+function applySky(t) {
+  for (const k of ['top', 'mid', 'low']) skyU[k].value.copy(cA.set(NIGHT[k]).lerp(cB.set(DUSK[k]), t));
+  scene.fog.color.copy(cA.set(NIGHT.fog).lerp(cB.set(DUSK.fog), t));
+  moon.material.color.copy(cA.set(NIGHT.moon).lerp(cB.set(DUSK.moon), t));
+  moon.position.y = 120 - t * 105; moon.scale.setScalar(1 + t * .8);
+  hemi.intensity = NIGHT.hemi + (DUSK.hemi - NIGHT.hemi) * t;
+  starPts.material.opacity = .85 * (1 - t * .8);
+}
+
+// ambient sound (generated, no audio files)
+const bSound = document.getElementById('bSound');
+let actx = null, master = null;
+bSound.onclick = async () => {
+  try {
+    if (!actx) {
+      actx = new AudioContext(); master = actx.createGain(); master.gain.value = 0; master.connect(actx.destination);
+      const lpf = actx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 700; lpf.connect(master);
+      [110, 164.81, 220.5, 277.18].forEach((fq, i) => {
+        const o = actx.createOscillator(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = fq;
+        const g = actx.createGain(); g.gain.value = .12; o.connect(g); g.connect(lpf); o.start();
+        const lfo = actx.createOscillator(); lfo.frequency.value = .05 + i * .03; const lg = actx.createGain(); lg.gain.value = .08; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      });
+    }
+    await actx.resume();
+    const on = !bSound.classList.contains('on');
+    master.gain.setTargetAtTime(on ? .12 : 0, actx.currentTime, .6);
+    bSound.classList.toggle('on', on);
+  } catch { toast('Sound is not available in this browser'); }
+};
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+});
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+const cp = new THREE.Vector3(), ct = new THREE.Vector3(), tmp = new THREE.Vector3();
+let frame = 0;
+function tick() {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if (touring) { scrollBy(0, dt * 140); if (scrollY + innerHeight >= document.body.scrollHeight - 2) stopTour(); }
+
+  if (studioOn) {
+    if (fly) { fly.t = Math.min(1, fly.t + dt * .9); const e = fly.t * fly.t * (3 - 2 * fly.t);
+      camera.position.lerpVectors(fly.from, fly.to, e); controls.target.lerpVectors(fly.tFrom, fly.tTo, e); if (fly.t >= 1) fly = null; }
+    controls.update();
+    hotspots.forEach((h, i) => {
+      const b = hotBtns[i];
+      if (!h.at) { b.style.left = '50%'; b.style.top = (innerHeight - 70) + 'px'; return; }
+      tmp.copy(h.at).project(camera);
+      const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05;
+      b.style.display = vis ? '' : 'none';
+      b.style.left = (tmp.x * .5 + .5) * innerWidth + 'px'; b.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px';
+    });
+  } else {
+    if (!STILL) f += (sectionF() - f) * (reduce ? 1 : Math.min(1, dt * 3));
+    const u = Math.min(1, Math.max(0, f / (shots.length - 1)));
+    posC.getPoint(u, cp); tgtC.getPoint(u, ct);
+    cp.x += mouse.x * 1.6; cp.y -= mouse.y * 1.0;
+    camera.position.copy(cp); camera.lookAt(ct);
+  }
+
+  duskT += (duskTarget - duskT) * Math.min(1, dt * 1.5);
+  applySky(duskT);
+
+  if (!reduce) {
+    core.rotation.y = t * .18; core.rotation.x = Math.sin(t * .3) * .1;
+    holoRing.scale.setScalar(1 + Math.sin(t * 2) * .05);
+    for (let i = 0; i < SIG; i++) {
+      const s = sigs[i]; s.t += dt * s.v;
+      if (s.t >= 1) { const end = edges[s.e][1]; const nx = []; edges.forEach((e, k) => e[0] === end && nx.push(k));
+        s.e = nx.length ? nx[Math.floor(Math.random() * nx.length)] : Math.floor(Math.random() * edges.length * .3); s.t = 0; }
+      const [a, b] = edges[s.e]; p3.lerpVectors(a.pos, b.pos, s.t); sPos.set([p3.x, p3.y, p3.z], i * 3);
+      cA.copy(a.color).lerp(b.color, s.t).multiplyScalar(2.2); sCol.set([cA.r, cA.g, cA.b], i * 3);
+    }
+    sg.attributes.position.needsUpdate = true; sg.attributes.color.needsUpdate = true;
+    if (frame % 6 === 0) { for (let i = 0; i < LED_N; i++) leds.setColorAt(i, Math.random() < .25 ? ROSE : Math.random() < .5 ? CYAN : cA.set(0x0e3b46)); leds.instanceColor.needsUpdate = true; }
+    beacons.forEach(b => b.visible = Math.sin(t * 2 + b.userData.blink) > .2);
+    meteors.forEach(m => { const d = m.userData; d.t -= dt;
+      if (d.t < 0) { if (d.t < -1.2) { d.t = 4 + Math.random() * 7; m.position.set(-80 + Math.random() * 260, 90 + Math.random() * 60, -200 - Math.random() * 120); }
+        else { m.position.x -= dt * d.speed; m.position.y -= dt * d.speed * .28; } }
+      m.material.opacity = d.t < 0 && d.t > -1.2 ? Math.sin(-d.t / 1.2 * Math.PI) : 0; });
+    screens.forEach((s, i) => s.edge.material.color.setScalar(1).lerp(ROSE, 1).multiplyScalar(1.4 + Math.sin(t * 2 + i) * .5));
+  }
+  if (!mobile && frame % 2 === 0) pickNodes();
+  composer.render();
+  frame++;
+  if (!STILL) requestAnimationFrame(tick);
+}
+window.__still = (sec, tt = 5) => { f = sec; clock.elapsedTime = tt; tick(); };
+window.__studio = () => { setStudio(true); fly = null; camera.position.set(10, 20, 44); controls.target.set(-4, 4, 0); tick(); };
+setLoad(100);
+requestAnimationFrame(() => { tick(); setTimeout(window.__hideLoader, 400); });
+</script>
 </body>
 </html>
-
-
-
