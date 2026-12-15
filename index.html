@@ -594,15 +594,18 @@ const SC = V(2, 4.6, 4);
 const screenSpots = Array.from({length:(window.PROJECTS||[]).length},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/(window.PROJECTS||[]).length;return V(Math.cos(a)*43,4.6,Math.sin(a)*34);});
 const screens = [];
 (window.PROJECTS || []).forEach((p, i) => {
+  const isBillboard = i >= 4;
+  const boardW = isBillboard ? 15.5 : 9.4;
+  const boardH = isBillboard ? 8.2 : 5.5;
   const g = new THREE.Group(); g.position.copy(screenSpots[i]); g.lookAt(SC.x, 4.6, SC.z); scene.add(g);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(9.4, 5.5, .25), new THREE.MeshStandardMaterial({ color: 0x0b0c14, metalness: .5, roughness: .4 }));
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(boardW, boardH, .32), new THREE.MeshStandardMaterial({ color: 0x0b0c14, metalness: .58, roughness: .32 }));
   g.add(frame);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(8.9, 5.0), new THREE.MeshBasicMaterial({ map: loadTex(p.img), toneMapped: false, color: 0xbfbfbf }));
-  scr.position.z = .14; g.add(scr);
-  const glowEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(9.5, 5.6)), new THREE.LineBasicMaterial({ color: new THREE.Color(0xf9a8d4).multiplyScalar(2), toneMapped: false }));
-  glowEdge.position.z = .16; g.add(glowEdge);
-  const leg = new THREE.Mesh(new THREE.BoxGeometry(.3, 1.9, .3), metal); leg.position.y = -3.7; g.add(leg);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(2.4, .15, 1.2), metal); foot.position.y = -4.55; g.add(foot);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(boardW-.5, boardH-.5), new THREE.MeshBasicMaterial({ map: loadTex(p.img), toneMapped: false, color: 0xffffff }));
+  scr.position.z = .18; g.add(scr);
+  const glowEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(boardW+.12, boardH+.12)), new THREE.LineBasicMaterial({ color: new THREE.Color(isBillboard ? 0xf9a8d4 : 0x9beaf2).multiplyScalar(2), toneMapped: false }));
+  glowEdge.position.z = .2; g.add(glowEdge);
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(.38, isBillboard ? 2.5 : 1.9, .38), metal); leg.position.y = -(boardH/2)-1.2; g.add(leg);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(3.2, .18, 1.5), metal); foot.position.y = -(boardH/2)-2.35; g.add(foot);
   scr.userData = { project: p, idx: i };
   screens.push({ g, scr, edge: glowEdge });
 });
@@ -658,11 +661,12 @@ composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight),
 composer.addPass(new OutputPass());
 
 // ---------- camera shots (one per section) ----------
-const shotFor = i => { // head-on to screen i; screen sits on the side away from the card
+const shotFor = i => { // frame each project board head-on, with wider framing for the six billboards
   const sp = screenSpots[i], dir = V(SC.x - sp.x, 0, SC.z - sp.z).normalize();
-  const right = V(dir.z, 0, -dir.x); // camera's right when looking back at the screen
-  const shift = right.multiplyScalar(i % 2 ? -2.4 : 2.4);
-  return [sp.clone().add(dir.clone().multiplyScalar(14)).add(V(0, .4, 0)), sp.clone().add(shift)];
+  const right = V(dir.z, 0, -dir.x);
+  const shift = right.multiplyScalar(i % 2 ? -3.1 : 3.1);
+  const distance = i >= 4 ? 21 : 14;
+  return [sp.clone().add(dir.clone().multiplyScalar(distance)).add(V(0, i >= 4 ? .8 : .4, 0)), sp.clone().add(shift)];
 };
 const shots = [
   [V(-6,13,32),V(-17,4.5,-14)], // home
