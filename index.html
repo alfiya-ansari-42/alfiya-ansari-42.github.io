@@ -202,6 +202,57 @@
   .hint { font:11px "JetBrains Mono", monospace; color:var(--rose); margin-top:16px; letter-spacing:.08em; }
   @media (max-width:900px){ .sk { grid-template-columns:1fr; } .hint { display:none; } }
 </style>
+<section id="skills" class="r" data-shot="7">
+  <div class="card">
+    <div class="eyebrow">07 — The AI core</div>
+    <h2>A neural network made of what I know.</h2>
+    <div class="sk">
+      <div><h5>Data</h5><div class="chips"><span>Python</span><span>SQL</span><span>R</span><span>Pandas</span><span>NumPy</span><span>PySpark</span><span>Excel</span></div></div>
+      <div><h5>ML / DL</h5><div class="chips"><span>scikit-learn</span><span>PyTorch</span><span>TensorFlow</span><span>XGBoost</span><span>Time Series</span><span>Statistics</span></div></div>
+      <div><h5>AI</h5><div class="chips"><span>LLMs</span><span>RAG</span><span>NLP</span><span>Explainable AI</span><span>Feature Eng.</span></div></div>
+      <div><h5>Ship &amp; BI</h5><div class="chips"><span>FastAPI</span><span>Flask</span><span>Streamlit</span><span>React</span><span>Docker</span><span>MLflow</span><span>Airflow</span><span>AWS</span><span>Power BI</span><span>Tableau</span></div></div>
+      <div><h5>Databases</h5><div class="chips"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></div></div>
+    </div>
+    <div class="hint">↖ HOVER A GLOWING NODE TO READ IT</div>
+  </div>
+</section>
+
+<style>
+  .more { align-items:flex-start; padding-top:130px; padding-bottom:90px; }
+  .more .card { max-width:1180px; width:100%; }
+  .extra-intro { max-width:720px; margin-bottom:22px; }
+  .extra-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
+  .extra-project { min-width:0; border:1px solid var(--line); border-radius:15px; padding:18px; background:rgba(255,255,255,.025); display:flex; flex-direction:column; transition:transform .25s,border-color .25s,background .25s; }
+  .extra-project:hover { transform:translateY(-5px); border-color:rgba(249,168,212,.45); background:rgba(255,255,255,.045); }
+  .extra-project .visual { height:76px; border-radius:10px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; padding:0 15px; background:linear-gradient(125deg,rgba(103,232,249,.16),rgba(196,181,253,.12),rgba(249,168,212,.13)); border:1px solid rgba(255,255,255,.07); }
+  .extra-project .visual b { font:400 31px/1 "Instrument Serif",serif; color:var(--cream); }
+  .extra-project .visual span { font:10px "JetBrains Mono",monospace; color:var(--mute); letter-spacing:.14em; }
+  .extra-project h3 { font:400 24px/1.12 "Instrument Serif",serif; margin-bottom:7px; }
+  .extra-project p { font-size:13px; line-height:1.55; flex:1; }
+  .extra-project .stack { display:flex; flex-wrap:wrap; gap:5px; margin:13px 0 15px; }
+  .extra-project .stack span { font:9px "JetBrains Mono",monospace; padding:4px 7px; border:1px solid var(--line); border-radius:5px; color:var(--mute); }
+  .extra-project a { align-self:flex-start; text-decoration:none; font-size:12px; color:var(--rose); border-bottom:1px solid rgba(249,168,212,.35); padding-bottom:3px; }
+  @media(max-width:1000px){ .extra-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:620px){ .extra-grid { grid-template-columns:1fr; } .more { padding:110px 5vw 70px; } .extra-project .visual { height:62px; } }
+</style>
+<section id="more" class="more c" data-shot="8">
+  <div class="card">
+    <div class="eyebrow">08 — Beyond the featured work</div>
+    <h2>More projects. More ways to work with data.</h2>
+    <p class="extra-intro">A wider collection of machine learning, analytics, big-data and business-intelligence projects — each built around a practical question and a measurable outcome.</p>
+    <div class="extra-grid" id="extraGrid"></div>
+    <p style="font-size:12px;margin-top:22px;color:var(--mute)">Explore the complete collection, notebooks and dashboards in my Data Science Portfolio repository.</p>
+    <a class="btn" style="margin-top:12px" href="https://github.com/alfiya-ansari-42/Data-Science-Portfolio" target="_blank" rel="noopener">View full portfolio ↗</a>
+  </div>
+</section>
+
+<style>
+  .sk { display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; margin-top:8px; }
+  .sk h5 { font:10px "JetBrains Mono", monospace; letter-spacing:.14em; color:var(--mute); text-transform:uppercase; margin-bottom:6px; }
+  .sk .chips { margin-top:0; }
+  .hint { font:11px "JetBrains Mono", monospace; color:var(--rose); margin-top:16px; letter-spacing:.08em; }
+  @media (max-width:900px){ .sk { grid-template-columns:1fr; } .hint { display:none; } }
+</style>
 <section id="skills" class="r" data-shot="8">
   <div class="card">
     <div class="eyebrow">08 — The AI core</div>
@@ -308,23 +359,29 @@
 
   const base = 'https://github.com/alfiya-ansari-42/Data-Science-Portfolio/tree/main/';
   const more = [
-    ['Real-Estate Fair Value Predictor', 'XGBoost + LightGBM quantile bands on 46K German listings, served with Flask.', 'Real-Estate%20Fair%20Value%20%26%20Overpricing%20Predictor'],
-    ['Hospital Admission Analytics', 'Predicts stay length, ICU need and discharge outcome — Streamlit app.', 'Hospital%20Admission%20Analytics%20%26%20Predictive%20Modeling%20Platform'],
-    ['PySpark Fraud Detection', 'Distributed Spark ML pipeline, gradient-boosted trees, F1 0.987.', 'PySpark%20Analysis%20for%20Better%20Fraud%20Detection%20with%20Gradient%20Boosting'],
-    ['Workplace Safety Risk AI', 'Keras model predicting industrial accident severity, Flask UI.', 'Workplace%20Safety%20Risk%20Intelligence%20Platform'],
-    ['StreamChurn AI', 'OTT churn prediction with an interactive Streamlit dashboard.', 'StreamChurn%20AI%20%E2%80%94%20Predicting%20OTT%20User%20Churn%20Using%20Machine%20Learning'],
-    ['German E-Commerce Behaviour', 'Customers, returns and seasonality across 100K transactions.', 'German%20E-Commerce%20Customer%20Behaviour%20Analysis'],
-    ['T20 Cricket Statistics', 'Descriptive statistics and hypothesis testing on batting careers.', 'Statistical%20Analysis%20of%20International%20T20%20Cricket%20Batting%20Performance'],
-    ['Spotify Music Analytics', 'MongoDB aggregation pipelines over 85K+ tracks.', 'A%20NoSQL-Based%20Framework%20for%20Music%20Data%20Storage%20and%20Analytics%20Using%20MongoDB'],
-    ['Netflix Content Analysis', 'MySQL joins, subqueries and window functions on the Netflix catalogue.', 'Netflix%20Content%20Analysis%20using%20MySQL'],
-    ['Bayut Property Intelligence', 'SQL + Python cleaning and a Tableau dashboard of AED 156.7B in sales.', 'Tableau%20-%20Bayut%20Property%20Sales%20Intelligence'],
-    ['Fraud Transaction Analysis', 'MongoDB aggregation and Python ETL for financial transaction risk analysis.', 'Fraud%20Transaction%20Analysis%20using%20MongoDB%20%28NoSQL%29%20%26%20Python%20ETL'],
-    ['Retail Business Sales Analysis', 'SQL analysis and Tableau reporting on sales, customers and product performance.', 'Retail%20Business%20Sales%20Analysis%20Using%20SQL%20and%20Tableau'],
-    ['IBM HR Analytics Dashboard', 'Tableau analysis of employee attrition, demographics and compensation.', 'Tableau-HR%20Analytics%20on%20IBM%20Data'],
-    ['World’s Finest Restaurants', 'Tableau exploration of restaurant pricing, ratings, cuisines and geography.', 'Tableau-World%27s%20Finest%20Restaurants'],
+    { title:'Real-Estate Fair Value Predictor', description:'Predicts fair property values across 46K German listings using gradient-boosted models and quantile-based uncertainty bands.', tech:['Python','XGBoost','LightGBM','Flask'], path:'Real-Estate%20Fair%20Value%20%26%20Overpricing%20Predictor', mark:'RE' },
+    { title:'Hospital Admission Analytics', description:'Explores hospital admissions and predicts length of stay, ICU requirements and discharge outcomes through an interactive app.', tech:['Python','Pandas','scikit-learn','Streamlit'], path:'Hospital%20Admission%20Analytics%20%26%20Predictive%20Modeling%20Platform', mark:'HA' },
+    { title:'PySpark Fraud Detection', description:'Builds a distributed fraud-detection workflow with Spark ML and gradient boosting for large-scale transaction data.', tech:['PySpark','Spark ML','Python'], path:'PySpark%20Analysis%20for%20Better%20Fraud%20Detection%20with%20Gradient%20Boosting', mark:'FD' },
+    { title:'Workplace Safety Risk AI', description:'Uses a neural-network model to estimate industrial accident severity and presents predictions through a web interface.', tech:['Python','Keras','Flask','Deep Learning'], path:'Workplace%20Safety%20Risk%20Intelligence%20Platform', mark:'WS' },
+    { title:'StreamChurn AI', description:'Analyses OTT viewing behaviour and predicts customer churn with an interactive dashboard for exploring retention patterns.', tech:['Python','Machine Learning','Streamlit'], path:'StreamChurn%20AI%20%E2%80%94%20Predicting%20OTT%20User%20Churn%20Using%20Machine%20Learning', mark:'SC' },
+    { title:'German E-Commerce Behaviour', description:'Studies customer activity, returns and seasonal purchasing patterns across a 100K-transaction e-commerce dataset.', tech:['Python','EDA','Pandas','Visualisation'], path:'German%20E-Commerce%20Customer%20Behaviour%20Analysis', mark:'EC' },
+    { title:'T20 Cricket Statistics', description:'Applies descriptive statistics and hypothesis testing to explore batting performance across international T20 careers.', tech:['R','Statistics','Hypothesis Testing'], path:'Statistical%20Analysis%20of%20International%20T20%20Cricket%20Batting%20Performance', mark:'T20' },
+    { title:'Spotify Music Analytics', description:'Uses MongoDB aggregation pipelines to explore patterns and relationships across a collection of more than 85K tracks.', tech:['MongoDB','NoSQL','Data Analytics'], path:'A%20NoSQL-Based%20Framework%20for%20Music%20Data%20Storage%20and%20Analytics%20Using%20MongoDB', mark:'SP' },
+    { title:'Netflix Content Analysis', description:'Investigates the Netflix catalogue with relational queries, joins, subqueries and window functions.', tech:['MySQL','SQL','Data Analysis'], path:'Netflix%20Content%20Analysis%20using%20MySQL', mark:'NF' },
+    { title:'Bayut Property Intelligence', description:'Combines SQL, Python data preparation and Tableau to explore property sales, including AED 156.7B in reported sales.', tech:['SQL','Python','Tableau'], path:'Tableau%20-%20Bayut%20Property%20Sales%20Intelligence', mark:'BI' },
+    { title:'Fraud Transaction Analysis', description:'Combines MongoDB aggregation and Python ETL to examine financial transaction patterns and potential fraud risks.', tech:['MongoDB','Python ETL','NoSQL'], path:'Fraud%20Transaction%20Analysis%20using%20MongoDB%20%28NoSQL%29%20%26%20Python%20ETL', mark:'FT' },
+    { title:'Retail Business Sales Analysis', description:'Uses SQL analysis and Tableau reporting to uncover sales, customer and product-performance insights.', tech:['SQL','Tableau','Business Intelligence'], path:'Retail%20Business%20Sales%20Analysis%20Using%20SQL%20and%20Tableau', mark:'RS' },
+    { title:'IBM HR Analytics Dashboard', description:'Explores employee attrition, workforce demographics and compensation patterns through an interactive Tableau dashboard.', tech:['Tableau','HR Analytics','Visualisation'], path:'Tableau-HR%20Analytics%20on%20IBM%20Data', mark:'HR' },
+    { title:'World’s Finest Restaurants', description:'Visualises restaurant pricing, ratings, cuisines and geographic patterns in a global restaurant dataset.', tech:['Tableau','Data Visualisation','EDA'], path:'Tableau-World%27s%20Finest%20Restaurants', mark:'WR' }
   ];
-  document.getElementById('list').innerHTML = more.map(([n, d, p]) => `<a href="${base}${p}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><i>↗</i></a>`).join('')
-    + `<a href="https://github.com/alfiya-ansari-42/Data-Science-Portfolio" target="_blank" rel="noopener"><b>Full Data Science Portfolio</b><span>Every notebook, dataset and dashboard in one repository.</span><i>↗</i></a>`;
+  document.getElementById('extraGrid').innerHTML = more.map((p, i) => `
+    <article class="extra-project">
+      <div class="visual"><b>${p.mark}</b><span>PROJECT ${String(i + 5).padStart(2,'0')}</span></div>
+      <h3>${p.title}</h3>
+      <p>${p.description}</p>
+      <div class="stack">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+      <a href="${base}${p.path}" target="_blank" rel="noopener">Explore project ↗</a>
+    </article>`).join('');
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -629,8 +686,8 @@ const shots = [
   [V(-8, 22, 40), V(-8, 2, -2)],    // 1 about: high over the whole roof
   [V(-14, 6, 20), V(-20, 4, 6)],    // 2 lab: at the desk
   shotFor(0), shotFor(1), shotFor(2), shotFor(3), // 3-6 projects
-  [V(46, 34, 46), V(0, 0, 0)],      // 7 more: city overview
-  [V(-4, 11, 10), V(-25, 10, -8)],  // 8 skills: AI core
+  [V(-4, 11, 10), V(-25, 10, -8)],  // 7 skills: AI core
+  [V(46, 34, 46), V(0, 0, 0)],      // 8 additional projects: city overview
   [V(0, 26, 70), V(0, 6, -10)],     // 9 contact: pull back
 ];
 const posC = new THREE.CatmullRomCurve3(shots.map(s => s[0]), false, 'centripetal', .4);
