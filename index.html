@@ -629,13 +629,13 @@ const shotFor = i => { // head-on to screen i; screen sits on the side away from
   return [sp.clone().add(dir.clone().multiplyScalar(14)).add(V(0, .4, 0)), sp.clone().add(shift)];
 };
 const shots = [
-  [V(-6,13,32),V(-17,4.5,-14)],
-  [V(-8,22,40),V(-8,2,-2)],
-  [V(-14,6,20),V(-20,4,6)],
-  ...screenSpots.map((_,i)=>shotFor(i)),
-  [V(-4,11,10),V(-25,10,-8)],
-  [V(46,34,46),V(0,0,0)],
-  [V(0,26,70),V(0,6,-10)]
+  [V(-6,13,32),V(-17,4.5,-14)], // home
+  [V(-8,22,40),V(-8,2,-2)],    // about
+  [V(-14,6,20),V(-20,4,6)],    // lab
+  [V(-4,11,10),V(-25,10,-8)],  // skills — matches DOM section order
+  ...screenSpots.map((_,i)=>shotFor(i)), // all 18 project showcases
+  [V(46,34,46),V(0,0,0)],      // project collection
+  [V(0,26,70),V(0,6,-10)]     // contact
 ];
 const posC = new THREE.CatmullRomCurve3(shots.map(s => s[0]), false, 'centripetal', .4);
 const tgtC = new THREE.CatmullRomCurve3(shots.map(s => s[1]), false, 'centripetal', .4);
