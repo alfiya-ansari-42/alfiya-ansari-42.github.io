@@ -109,40 +109,107 @@
 </section>
 
 <style>
-  .about .card { max-width:980px; display:grid; grid-template-columns:1.15fr 1fr; gap:34px; }
-  .who { display:flex; gap:14px; align-items:center; margin-bottom:12px; }
-  .who b { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font:400 24px "Instrument Serif", serif; color:#0b0b10;
-           background:linear-gradient(135deg, var(--rose), var(--lilac)); flex:none; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
-  .chips span { font-size:12px; padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); }
-  .tl h4 { font:11px "JetBrains Mono", monospace; letter-spacing:.16em; color:var(--rose); text-transform:uppercase; margin:0 0 10px; }
-  .tl h4 + div, .tl div + h4 { margin-top:0; }
-  .tl .it { display:grid; grid-template-columns:96px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:13px; }
-  .tl .it:last-of-type { margin-bottom:20px; }
-  .tl .when { font:11px/1.5 "JetBrains Mono", monospace; color:var(--mute); }
-  .tl .it b { display:block; font-weight:600; font-size:14px; }
-  .tl .it span { color:var(--mute); }
-  @media (max-width:900px){ .about .card { grid-template-columns:1fr; } }
+  .about { padding-top:120px; padding-bottom:120px; }
+  .about .card { max-width:1120px; width:100%; display:block; padding:34px 38px; }
+  .about-head { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:22px; }
+  .who { display:flex; gap:14px; align-items:center; }
+  .who b { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font:400 24px "Instrument Serif", serif; color:#0b0b10; background:linear-gradient(135deg, var(--rose), var(--lilac)); flex:none; }
+  .about-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .about-actions .btn { padding:9px 16px; font-size:12px; }
+  .resume-summary { max-width:980px; color:#d5d7df; font-size:15px; line-height:1.8; }
+  .resume-layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr); gap:34px; margin-top:30px; }
+  .resume-section + .resume-section { margin-top:28px; }
+  .resume-section h4 { display:flex; align-items:center; gap:10px; font:11px "JetBrains Mono",monospace; letter-spacing:.16em; color:var(--rose); text-transform:uppercase; margin:0 0 14px; }
+  .resume-section h4:after { content:""; height:1px; flex:1; background:var(--line); }
+  .resume-item { padding:0 0 18px 16px; margin-left:5px; border-left:1px solid rgba(249,168,212,.28); position:relative; }
+  .resume-item:before { content:""; position:absolute; width:7px; height:7px; border-radius:50%; left:-4px; top:5px; background:var(--rose); box-shadow:0 0 10px rgba(249,168,212,.55); }
+  .resume-item + .resume-item { margin-top:4px; }
+  .resume-meta { display:flex; flex-wrap:wrap; gap:8px 14px; color:var(--mute); font:10px "JetBrains Mono",monospace; letter-spacing:.04em; margin-bottom:6px; }
+  .resume-item h5 { color:var(--ink); font-size:14px; line-height:1.5; font-weight:600; margin-bottom:7px; }
+  .resume-item p, .resume-item li { color:#bfc3cf; font-size:12px; line-height:1.7; }
+  .resume-item ul { padding-left:17px; display:grid; gap:5px; }
+  .resume-side-card { border:1px solid var(--line); border-radius:14px; padding:18px; background:rgba(255,255,255,.025); }
+  .resume-side-card + .resume-side-card { margin-top:14px; }
+  .resume-side-card h5 { font:10px "JetBrains Mono",monospace; letter-spacing:.14em; color:var(--rose); text-transform:uppercase; margin-bottom:12px; }
+  .resume-side-card p { color:#c5c8d2; font-size:12px; line-height:1.7; }
+  .resume-side-card p + p { margin-top:12px; }
+  .resume-skills { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+  .resume-skills span { font-size:11px; line-height:1.4; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.035); color:#d7d9e1; }
+  .resume-skills span.priority { border-color:rgba(249,168,212,.45); color:#f8c7e1; background:rgba(249,168,212,.08); }
+  @media(max-width:900px){ .resume-layout { grid-template-columns:1fr; } .about .card { padding:26px 22px; } }
+  @media(max-width:560px){ .about-head { align-items:flex-start; flex-direction:column; } .about { padding-left:5vw; padding-right:5vw; } }
 </style>
 <section id="about" class="about c" data-shot="1">
   <div class="card">
-    <div>
+    <div class="about-head">
       <div class="who"><b>A</b><div><div class="eyebrow" style="margin:0">01 — About</div><span style="color:var(--mute);font-size:13px">Koblenz, Germany · CET</span></div></div>
-      <h2>Models that answer real questions.</h2>
-      <p>I'm a Data Scientist &amp; AI Engineer doing my M.Sc. in Data Science at the University of Koblenz, where I also work as a Research Assistant in AI &amp; Data Science.</p>
-      <p>I take problems end to end — cleaning and exploring data, building and evaluating ML and deep-learning models, then shipping them as APIs, Streamlit apps, dashboards and LLM-powered tools. I've analysed 1M+ records and delivered 15+ Power BI and Tableau dashboards along the way.</p>
-      <div class="chips"><span>Python</span><span>SQL</span><span>Machine Learning</span><span>Deep Learning</span><span>LLMs</span><span>RAG</span><span>NLP</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Statistics</span><span>Data Analysis</span><span>Feature Engineering</span><span>Time Series Analysis</span><span>PySpark</span><span>ETL</span><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>Pydantic</span><span>Docker</span><span>Redis</span><span>Streamlit</span><span>React</span><span>OpenAI API</span><span>Power BI</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Excel</span><span>R</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Git</span><span>AWS</span><span>MongoDB</span><span>Testing</span></div>
+      <div class="about-actions"><a class="btn solid" href="assets/AlfiyaAnsari_Resume.pdf" download>Download Resume ↓</a><a class="btn" href="https://www.linkedin.com/in/alfiyaansari42" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
-    <div class="tl">
-      <h4>Experience</h4>
-      <div class="it"><div class="when">OCT 2025 –<br />PRESENT</div><div><b>Research Assistant, AI &amp; Data Science</b><span>University of Koblenz — 10 ML/DL models benchmarked (0.89 ROC-AUC), 30-step time-series forecasting.</span></div></div>
-      <div class="it"><div class="when">OCT 2023 –<br />MAR 2024</div><div><b>USA Healthcare Data Analyst</b><span>Medryte Healthcare — RCM reporting, KPI dashboards, XGBoost at 89% accuracy.</span></div></div>
-      <div class="it"><div class="when">JAN 2023 –<br />MAR 2023</div><div><b>Data Science Intern</b><span>AB Technologies — 1M+ transactions in PySpark, 85% demand forecast.</span></div></div>
-      <h4>Education</h4>
-      <div class="it"><div class="when">2024 –<br />PRESENT</div><div><b>M.Sc. Data Science</b><span>University of Koblenz</span></div></div>
-      <div class="it"><div class="when">2019 –<br />2023</div><div><b>B.E. Computer Science</b><span>Anna University · CGPA 9/10</span></div></div>
-      <h4>Certifications</h4>
-      <p style="font-size:13px">Google Data Analytics · DeepLearning.AI Neural Networks · Applied Data Science · ML with Python</p>
+    <h2>Models that answer real questions.</h2>
+    <div class="resume-section">
+      <h4>Summary</h4>
+      <p class="resume-summary">AI &amp; Data Science professional with hands-on experience in machine learning, deep learning, predictive analytics, and AI-powered application development. Skilled in Python, SQL, statistical analysis, and model development, with practical experience building end-to-end ML pipelines, developing forecasting models, and creating LLM-powered applications using RAG. Experienced in analyzing 1M+ records, applying advanced analytical techniques, and developing intelligent solutions that transform complex data into actionable insights.</p>
+    </div>
+    <div class="resume-skills">
+      <span class="priority">Python</span><span class="priority">SQL</span><span class="priority">Machine Learning</span><span class="priority">Deep Learning</span><span class="priority">LLMs</span><span class="priority">RAG</span><span class="priority">NLP</span><span class="priority">PyTorch</span><span class="priority">TensorFlow</span><span class="priority">Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>Statistics</span><span>Data Analysis</span><span>Time Series Analysis</span><span>Feature Engineering</span><span>ETL</span><span>PySpark</span><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>Pydantic</span><span>Docker</span><span>Redis</span><span>Streamlit</span><span>React</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>OpenAI API</span><span>Power BI</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span><span>Excel</span><span>R</span><span>Git</span><span>AWS</span><span>MongoDB</span><span>Testing</span>
+    </div>
+    <div class="resume-layout">
+      <div class="resume-section">
+        <h4>Experience</h4>
+        <div class="resume-item">
+          <div class="resume-meta"><span>OCT 2025 – PRESENT</span><span>KOBLENZ, GERMANY</span></div>
+          <h5>Research Assistant (AI &amp; Data Science) – University of Koblenz</h5>
+          <ul>
+            <li>Designed and implemented an end-to-end Machine Learning workflow for heart disease classification, benchmarking 10 ML/DL models and achieving up to 83% accuracy and 0.89 ROC-AUC.</li>
+            <li>Engineered multivariate time-series datasets using Python, Pandas, Scikit-learn, and PyTorch, enabling predictive modeling across 3 research domains.</li>
+            <li>Developed forecasting pipelines using 30–60 day sliding windows, recursive forecasting techniques, and data augmentation, generating 30-step-ahead predictions.</li>
+            <li>Built predictive models on the 3D Lorenz System evaluating performance under chaotic and non-linear dynamical conditions and produced 7+ analytical visualizations and performance reports.</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-meta"><span>OCT 2023 – MAR 2024</span><span>NAGERCOIL, INDIA</span></div>
+          <h5>USA Healthcare Data Analyst – Medryte Healthcare Solutions Pvt. Ltd. (6-Month Professional Training)</h5>
+          <ul>
+            <li>Performed USA Healthcare Data Analysis and Revenue Cycle Management (RCM) reporting using SQL, Python, and Power BI, transforming healthcare data into actionable business insights.</li>
+            <li>Designed and developed 5–8 interactive Tableau and Power BI dashboards to monitor healthcare KPIs, claim status, and operational trends, enabling data-driven decision-making.</li>
+            <li>Benchmarked 5 Machine Learning algorithms (Linear Regression, Decision Tree, Random Forest, XGBoost, and SVM), selecting XGBoost and achieving 89% prediction accuracy.</li>
+            <li>Extracted, transformed, and validated healthcare datasets using SQL and Python, improving data quality, supporting AI-enabled healthcare software, and collaborating with cross-functional teams.</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-meta"><span>JAN 2023 – MAR 2023</span><span>NAGERCOIL, INDIA</span></div>
+          <h5>Data Science Intern – AB Technologies</h5>
+          <ul>
+            <li>Processed and analyzed 1M+ transaction records spanning 7 years (2015–2022) across a 3-branch restaurant chain using SQL, Python, PySpark, and Tableau, identifying customer purchasing trends and demand patterns across 100+ Indian food items and 3 customer markets.</li>
+            <li>Developed a demand forecasting model achieving 85% prediction accuracy for inventory planning, and delivered 10+ Tableau and Power BI dashboards supporting menu optimization, staffing allocation, and online delivery expansion.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="resume-side-card">
+          <h5>Education</h5>
+          <p><strong>Masters in Data Science</strong><br/>Universität Koblenz | Grade 2.1<br/>Oct 2024 – Present</p>
+          <p><strong>Bachelors in Computer Science and Engineering</strong><br/>Anna University | CGPA: 9/10<br/>Aug 2019 – July 2023</p>
+        </div>
+        <div class="resume-side-card">
+          <h5>Certifications</h5>
+          <p>Google Data Analytics Professional Certificate</p>
+          <p>Deep Learning Specialization (DeepLearning.AI)</p>
+          <p>Large Language Models (Databricks)</p>
+          <p>Applied Data Science Program (365 Careers)</p>
+          <p>Machine Learning with Python (Udemy)</p>
+        </div>
+        <div class="resume-side-card">
+          <h5>Competencies</h5>
+          <p>Business Intelligence Reporting, KPI Analysis, and Data-Driven Decision Making</p>
+          <p>Healthcare Data Analytics, Data Quality Assurance and Revenue Cycle Management (RCM)</p>
+          <p>Data Analysis, A/B Testing, Statistical Analysis and Testing</p>
+          <p>Dashboard Development and Stakeholder Reporting</p>
+          <p>Data Cleaning, Data Validation, ETL, and Feature Engineering</p>
+          <p>Predictive Analytics, Forecasting, and Time-Series Analysis</p>
+          <p>Machine Learning, Deep Learning, Explainable AI (XAI), and LLM Applications</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
